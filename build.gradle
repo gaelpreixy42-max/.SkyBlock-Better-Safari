@@ -1,0 +1,86 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+// gradle.properties targets 26.3; -Pmc=26.2 lays versions/26.2.properties over it.
+if (project.hasProperty('mc') && project.property('mc') != '26.3') {
+	def overrides = new Properties()
+	file("versions/${project.property('mc')}.properties").withInputStream { overrides.load(it) }
+	overrides.each { key, value -> ext.set(key, value) }
+	layout.buildDirectory = file("build/${project.property('mc')}")
+}
+def prop = { String name -> ext.has(name) ? ext.get(name) : project.property(name) }
+
+version = prop('mod_version')
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+
+// The handful of calls that differ between game versions live in src/compat.
+sourceSets.main.java.srcDir(prop('minecraft_version').startsWith('26.1')
+	? 'src/compat/26.1/java' : 'src/compat/26.2/java')
+
+repositories {
+	maven { name = 'NotEnoughUpdates'; url = 'https://maven.notenoughupdates.org/releases' }
+	maven { name = 'TerraformersMC'; url = 'https://maven.terraformersmc.com/' }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${prop('minecraft_version')}"
+
+	implementation "net.fabricmc:fabric-loader:${prop('loader_version')}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${prop('fabric_api_version')}"
+
+	// MoulConfig is nested in the output jar, so the mod needs nothing installed
+	// alongside it. Fabric Loader deduplicates nested jars across mods.
+	def moulconfig = "org.notenoughupdates.moulconfig:${prop('moulconfig_target')}:${prop('moulconfig_version')}"
+	implementation(moulconfig)
+	include(moulconfig)
+
+	// MoulConfig is written in Kotlin; the stdlib comes from fabric-language-kotlin
+	// at runtime, so it is only needed on the compile classpath here.
+	compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.1.0")
+
+	implementation("com.terraformersmc:modmenu:${prop('modmenu_version')}")
+}
+
+processResources {
+	def expandProps = [version: project.version, minecraft_depends: prop('minecraft_depends'),
+		loader_depends: prop('loader_depends')]
+	inputs.properties expandProps
+
+	filesMatching("fabric.mod.json") {
+		expand expandProps
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+// --- Parser test harness ----------------------------------------------------
+// ChatParser and the data registry are plain Java with no Minecraft imports, so
+// they can be exercised against the real Hypixel logs without launching the
+// game. `./gradlew replayLogs -Plogs=<dir>` prints a session-by-session report.
+tasks.register('replayLogs', JavaExec) {
+	description = 'Replay Hypixel chat logs through ChatParser and print session stats.'
+	group = 'verification'
+	classpath = sourceSets.main.output + configurations.runtimeClasspath
+	mainClass = 'dev.sbbs.importer.LogReplayMain'
+	if (project.hasProperty('logs')) args project.property('logs')
+}
+
+
+// The MIT licence has to travel with every copy, and the credits with it.
+tasks.named('jar') {
+	from('LICENSE') { rename { 'LICENSE_sbbs' } }
+	from('CREDITS.md') { rename { 'CREDITS_sbbs.md' } }
+}

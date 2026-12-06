@@ -1,0 +1,28 @@
+package dev.sbbs.mixin;
+
+import dev.sbbs.client.CreatorBadge;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.world.entity.Avatar;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/** The creator badge on the name above a player's head. */
+@Mixin(AvatarRenderer.class)
+public abstract class AvatarRendererMixin {
+
+	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;"
+		+ "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("RETURN"))
+	private void sbbs$badge(Avatar avatar, AvatarRenderState state, float partialTick, CallbackInfo info) {
+		if (state.nameTag != null) state.nameTag = CreatorBadge.decorate(state.nameTag);
+	}
+
+	/** The game never shows your own name; the creator sees theirs in third person. */
+	@Inject(method = "shouldShowName(Lnet/minecraft/world/entity/Avatar;D)Z", at = @At("RETURN"), cancellable = true)
+	private void sbbs$ownName(Avatar avatar, double distance, CallbackInfoReturnable<Boolean> info) {
+		if (!info.getReturnValue() && CreatorBadge.showsOwnName(avatar)) info.setReturnValue(true);
+	}
+}

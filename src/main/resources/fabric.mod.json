@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "sbbs",
+	"version": "${version}",
+	"name": "SkyBlock Better Safari",
+	"description": "A better companion for Hypixel SkyBlock's Critter Safari: run tracking, guided waypoints, a clean HUD and run statistics.",
+	"authors": ["SBBS"],
+	"contributors": ["Based on Critter Mod by MrCloudy2 (MIT)"],
+	"license": "MIT",
+	"icon": "assets/sbbs/icon.png",
+	"environment": "client",
+	"mixins": ["sbbs.mixins.json"],
+	"entrypoints": {
+		"client": ["dev.sbbs.SBBS"],
+		"modmenu": ["dev.sbbs.client.ModMenuIntegration"]
+	},
+	"depends": {
+		"fabricloader": "${loader_depends}",
+		"minecraft": "${minecraft_depends}",
+		"java": ">=25",
+		"fabric-api": "*",
+		"fabric-language-kotlin": ">=1.13.0"
+	},
+	"breaks": {
+		"crittermod": "*"
+	},
+	"recommends": {
+		"modmenu": "*"
+	}
+}

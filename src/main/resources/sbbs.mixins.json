@@ -1,0 +1,10 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "dev.sbbs.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": ["AvatarRendererMixin", "ChatComponentMixin", "FontMixin", "PlayerTabOverlayMixin"],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
