@@ -20,7 +20,7 @@ MIT licence (see [LICENSE](LICENSE)).
 - Party finder (off by default, `/sbbs pf`): Safari adverts from your lobby's chat, with a button to join
 - Full-screen warning when you arrive in the Safari with fewer than four players in the tab list
 - Other people running the mod get `[SBBS]` after their name inside the Safari (it says so in party chat on arrival; option "Tag other mod users")
-- Update notice in chat with a download button (option "New version"; needs `REPOSITORY` set in `UpdateChecker.java`)
+- Update notice in chat with a download button (option "New version")
 - Session profit panel: shards, Safari Essence and Rainbow Feathers at bazaar prices, with coins per
   hour, for the session and for all runs together (`/sbbs profit`, `/sbbs profit reset [all]`)
 - Creator badge in the tab list, in chat and above the head for GaelPreixy, seen by players who have SBBS
