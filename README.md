@@ -5,6 +5,23 @@ A client-side Fabric mod for Hypixel SkyBlock's **Critter Safari**, for Minecraf
 
 MIT licence (see [LICENSE](LICENSE)).
 
+## Screenshots
+
+![Movable HUD](screenshots/curseforge/1-hud-editor.jpg)
+*Movable HUD: drag any panel and scroll to resize it.*
+
+![Show my armor and the SBBS tag](screenshots/curseforge/2-armor-and-tag.jpg)
+*Show my armor, next to the animated `[SBBS]` tag.*
+
+![Routes and targets](screenshots/curseforge/3-navigation-targets.jpg)
+*Routes and targets in the cavern.*
+
+![Missing players warning](screenshots/curseforge/4-missing-players-warning.jpg)
+*Missing players warning on arrival.*
+
+![Options and profit](screenshots/curseforge/5-options-profit.jpg)
+*The options screen, here the Profit page.*
+
 ## What it does
 
 - **Navigation** (**H**): routes along the Safari's paths to Hideyho's hiding places, the bells,
