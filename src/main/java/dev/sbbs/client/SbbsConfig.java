@@ -955,12 +955,20 @@ public class SbbsConfig extends Config {
 
 		@ConfigOption(
 			name = "Tag other mod users",
-			desc = "Show §6[SBBS]§r after the name of anyone else running this mod, in the Safari.\n" +
+			desc = "Show §6[SBBS]§r after the name of anyone else running this mod.\n" +
 				"§7Needs them to say so: on arriving in the Safari, in a party, the mod sends\n" +
 				"§7one short line to party chat. Off, it sends nothing and shows nobody.")
 		@ConfigEditorBoolean
 		@Expose
 		public boolean tagModUsers = true;
+
+		@ConfigOption(
+			name = "Tag outside the Safari",
+			desc = "Keep the tag on other mod users away from the Safari too: in lobbies, on\n" +
+				"§7islands, anywhere you see their name. Off, it shows only inside the Safari.")
+		@ConfigEditorBoolean
+		@Expose
+		public boolean tagOutsideSafari = true;
 
 		@ConfigOption(
 			name = "Take partymates' trades",

@@ -60,7 +60,8 @@ public final class ModUsers {
 
 	/** Whether the tag should be shown on other users, here and now. */
 	public static boolean showing() {
-		return ConfigManager.get().party.tagModUsers && SafariLocation.inside();
+		SbbsConfig.PartyConfig party = ConfigManager.get().party;
+		return party.tagModUsers && (party.tagOutsideSafari || SafariLocation.inside());
 	}
 
 	/** Fed every chat line a player said, before anything filters them out. */

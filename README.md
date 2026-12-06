@@ -19,7 +19,7 @@ MIT licence (see [LICENSE](LICENSE)).
 - **N** shows or hides the marks
 - Party finder (off by default, `/sbbs pf`): Safari adverts from your lobby's chat, with a button to join
 - Full-screen warning when you arrive in the Safari with fewer than four players in the tab list
-- Other people running the mod get `[SBBS]` after their name inside the Safari (it says so in party chat on arrival; option "Tag other mod users")
+- Other people running the mod get `[SBBS]` after their name (it says so in party chat on arrival; options "Tag other mod users" and "Tag outside the Safari")
 - Update notice in chat with a download button (option "New version")
 - Cosmetic option "Show my armor": draws the armor you were wearing on your own character inside the Safari, custom helmets included (picture only, for you only; dyes, animated dyes and skins kept)
 - Profit is paused on the alpha server
