@@ -140,6 +140,10 @@ public class SbbsConfig extends Config {
 	@Expose
 	public PartyConfig party = new PartyConfig();
 
+	@Category(name = "Cosmetic", desc = "Looks only: nothing here changes the game")
+	@Expose
+	public CosmeticConfig cosmetic = new CosmeticConfig();
+
 	@Category(name = "Profit", desc = "What the shards are worth")
 	@Expose
 	public ProfitConfig profit = new ProfitConfig();
@@ -861,6 +865,20 @@ public class SbbsConfig extends Config {
 		@ConfigEditorBoolean
 		@Expose
 		public boolean traderAlerts = true;
+	}
+
+	public static class CosmeticConfig {
+
+		@ConfigOption(
+			name = "Show my armor",
+			desc = "Draw the armor you were wearing on your own character inside the Safari, " +
+				"where the server takes it off.\n" +
+				"§7Only a picture, only for you: nothing is sent, nothing is equipped and no one else " +
+				"sees it. Dyes, animated dyes and skins are kept. It is the armor seen before " +
+				"arriving, so it is not shown if the game was started inside the Safari.")
+		@ConfigEditorBoolean
+		@Expose
+		public boolean showArmor = false;
 	}
 
 	public static class PartyConfig {

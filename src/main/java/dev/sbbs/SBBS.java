@@ -6,6 +6,7 @@ import dev.sbbs.client.BeeSpots;
 import dev.sbbs.client.ChatQueue;
 import dev.sbbs.client.SbbsCommand;
 import dev.sbbs.client.ProgressHud;
+import dev.sbbs.client.ArmorCosmetic;
 import dev.sbbs.client.ModUsers;
 import dev.sbbs.client.UpdateChecker;
 import dev.sbbs.client.PlayerCountWarning;
@@ -108,6 +109,8 @@ public class SBBS implements ClientModInitializer {
 			}
 		});
 
+		ClientTickEvents.START_CLIENT_TICK.register(client -> ArmorCosmetic.release());
+
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			// First, and only here: everything below asks it where the player is.
 			SafariLocation.tick();
@@ -133,6 +136,7 @@ public class SBBS implements ClientModInitializer {
 			PlayerCountWarning.tick();
 			ModUsers.tick();
 			UpdateChecker.tick();
+			ArmorCosmetic.tick();
 			ChatQueue.tick();
 			HideyhoSeeker.tick();
 			Navigator.tick();
@@ -158,6 +162,7 @@ public class SBBS implements ClientModInitializer {
 			MobTracker.reset();
 			PlayerCountWarning.reset();
 			ModUsers.reset();
+			ArmorCosmetic.onWorldChange();
 		});
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			SafariLocation.onWorldChange();
@@ -167,6 +172,7 @@ public class SBBS implements ClientModInitializer {
 			MobTracker.reset();
 			PlayerCountWarning.reset();
 			ModUsers.reset();
+			ArmorCosmetic.onWorldChange();
 		});
 
 		AttackBlockCallback.EVENT.register((player, level, hand, pos, direction) -> {

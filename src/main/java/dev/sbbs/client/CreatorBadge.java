@@ -28,6 +28,12 @@ public final class CreatorBadge {
 	private static final String CREATOR = "GaelPreixy";
 	private static final int PINK = 0xFF5FC8;
 	private static final int BLUE = 0x4FA8FF;
+	/** The creator's tag flows between these, the way the name does between pink and blue. */
+	private static final int RED = 0xFF2A2A;
+	private static final int BLACK = 0x1E1E1E;
+	/** Where the letters of the tag start in the badge: after the name, a space and a bracket. */
+	private static final int TAG_AT = CREATOR.length() + 2;
+	private static final String TAG_WORD = "SBBS";
 	/** Minecraft's own dark grey and dark red, which survive being turned into colour codes. */
 	private static final int BRACKET_COLOUR = 0x555555;
 	private static final int TAG_COLOUR = 0xAA0000;
@@ -94,7 +100,13 @@ public final class CreatorBadge {
 			copy(result, letters, at, end);
 		}
 		result.append(tagPart(" [", BRACKET_COLOUR));
-		result.append(tagPart("SBBS", TAG_COLOUR));
+		if (name.equals(CREATOR)) {
+			for (int i = 0; i < TAG_WORD.length(); i++) {
+				result.append(tagPart(String.valueOf(TAG_WORD.charAt(i)), tagColourAt(TAG_AT + i)));
+			}
+		} else {
+			result.append(tagPart(TAG_WORD, TAG_COLOUR));
+		}
 		result.append(tagPart("]", BRACKET_COLOUR));
 		copy(result, letters, tagged ? end + SUFFIX.length() : end, letters.size());
 		return result;
@@ -139,8 +151,12 @@ public final class CreatorBadge {
 			int[] position = {0};
 			return text.accept((index, style, codePoint) -> {
 				int letter = position[0]++ - start;
-				Style shown = letter >= 0 && letter < CREATOR.length()
-					? style.withColor(TextColor.fromRgb(colourAt(letter))) : style;
+				Style shown = style;
+				if (letter >= 0 && letter < CREATOR.length()) {
+					shown = style.withColor(TextColor.fromRgb(colourAt(letter)));
+				} else if (letter >= TAG_AT && letter < TAG_AT + TAG_WORD.length()) {
+					shown = style.withColor(TextColor.fromRgb(tagColourAt(letter)));
+				}
 				return sink.accept(index, shown, codePoint);
 			});
 		};
@@ -162,9 +178,18 @@ public final class CreatorBadge {
 
 	/** Pink to blue and back, sliding towards the right as time passes. */
 	private static int colourAt(int letter) {
+		return mix(PINK, BLUE, wave(letter));
+	}
+
+	/** Red to black on the same wave, carried on from the name into the tag. */
+	private static int tagColourAt(int letter) {
+		return mix(RED, BLACK, wave(letter));
+	}
+
+	private static float wave(int letter) {
 		double along = letter / (double) CREATOR.length()
 			- (System.currentTimeMillis() % CYCLE_MILLIS) / (double) CYCLE_MILLIS;
-		return mix(PINK, BLUE, (float) (0.5 - 0.5 * Math.cos(along * Math.PI * 2)));
+		return (float) (0.5 - 0.5 * Math.cos(along * Math.PI * 2));
 	}
 
 	/** Where the name stands on its own, not as part of a longer one; -1 if nowhere. */

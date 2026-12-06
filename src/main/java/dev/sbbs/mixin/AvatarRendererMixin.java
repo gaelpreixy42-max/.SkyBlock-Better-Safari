@@ -1,6 +1,8 @@
 package dev.sbbs.mixin;
 
+import dev.sbbs.client.ArmorCosmetic;
 import dev.sbbs.client.CreatorBadge;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.world.entity.Avatar;
@@ -14,10 +16,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(AvatarRenderer.class)
 public abstract class AvatarRendererMixin {
 
+	/** Your own character is lent the armor the Safari takes off, for the length of this call. */
+	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;"
+		+ "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("HEAD"))
+	private void sbbs$lendArmor(Avatar avatar, AvatarRenderState state, float partialTick, CallbackInfo info) {
+		if (avatar == Minecraft.getInstance().player) ArmorCosmetic.begin(avatar);
+	}
+
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;"
 		+ "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("RETURN"))
 	private void sbbs$badge(Avatar avatar, AvatarRenderState state, float partialTick, CallbackInfo info) {
 		if (state.nameTag != null) state.nameTag = CreatorBadge.decorate(state.nameTag);
+		// Your own character only: the picture of the armor the Safari takes off you.
+		if (avatar == Minecraft.getInstance().player) ArmorCosmetic.end(avatar);
 	}
 
 	/** The game never shows your own name; the creator sees theirs in third person. */

@@ -156,6 +156,8 @@ public final class ProfitTracker {
 	/** The run being timed: from the Safari Manager taking the ticket to the summary. */
 	private static Run current;
 	private static long awayMillis;
+	/** On the alpha server, whose scoreboard says so: nothing counts, the run just waits. */
+	private static boolean alpha;
 	private static long savedAt;
 
 	/** Essence already picked up this run, which the summary's total is taken to include. */
@@ -248,6 +250,7 @@ public final class ProfitTracker {
 	}
 
 	public static void onChatMessage(String line) {
+		if (alpha) return;
 		CritterEvent event = ChatParser.parse(line, null);
 		if (event != null && (event.type() == CritterEvent.Type.OWN_CATCH
 			|| event.type() == CritterEvent.Type.SHARED_CATCH)) {
@@ -323,6 +326,12 @@ public final class ProfitTracker {
 	/** Counts the time of the run under way, which is what the hourly rates are over. */
 	public static void tick() {
 		long now = System.currentTimeMillis();
+		alpha = onAlpha();
+		if (alpha) {
+			// Paused: no time, no earnings, and the run is not closed for being away.
+			lastTick = now;
+			return;
+		}
 		if (current != null && Minecraft.getInstance().player != null && lastTick != 0) {
 			long passed = Math.min(1000, now - lastTick);
 			if (SafariLocation.inside()) {
@@ -337,6 +346,20 @@ public final class ProfitTracker {
 		}
 		lastTick = now;
 		if (now - savedAt >= SAVE_MILLIS) save();
+	}
+
+	/** Whether the scoreboard says this is the alpha server, not the real one. */
+	private static boolean onAlpha() {
+		if (Minecraft.getInstance().player == null) return false;
+		for (String line : SafariLocation.sidebarLines()) {
+			if (SafariLocation.strip(line).toLowerCase(java.util.Locale.ROOT).contains("alpha.hypixel.net")) return true;
+		}
+		return false;
+	}
+
+	/** Whether the profit is paused because this is the alpha server. */
+	public static boolean paused() {
+		return alpha;
 	}
 
 	/** Starts the session over; the all-runs total is left alone. */
