@@ -56,7 +56,7 @@ Hideyho finders.
 
 Full notices in [CREDITS.md](CREDITS.md).
 
-- Tracking code from Critter Mod by MrCloudy2 (MIT)
+- Tracking code from [Critter Mod](https://github.com/MrCloudy2/critterMod) by MrCloudy2 (MIT)
 - MoulConfig by the NotEnoughUpdates team (LGPL 3.0 or later), included in the jar
 - Route data from [SkyHanni-REPO](https://github.com/hannibal002/SkyHanni-REPO) (MIT, hannibal2),
   licence in `assets/sbbs/skyhanni-repo-LICENSE.txt`

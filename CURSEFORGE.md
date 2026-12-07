@@ -31,7 +31,7 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 - Encounter stages, milestones, sparkling critters, trades and more can be shared with your group. **Several of these are posted to party chat by default**, prefixed with `[SBBS]`. Each one can be set to Nobody, Party chat or All chat in the options.
 - A **missing players warning**: a full-screen alert, and a line in party chat (`[SBBS] Warning! 1/4 players!`), when you arrive in the Safari with fewer than four players.
 - An optional **party finder** (off by default): shows Safari adverts from your lobby's chat ("saf 2/4") with a button that sends `/p <name>`. Only your own lobby can be heard, and nothing is sent until you click.
-- Other people running the mod get a small `[SBBS]` after their name inside the Safari. In a party, the mod sends one short line to party chat on arrival to say it is running. Can be turned off.
+- Other people running the mod get a small `[SBBS]` after their name, inside and outside the Safari (an option limits it to the Safari). In a party, the mod sends one short line to party chat on arrival in the Safari to say it is running. Can be turned off.
 
 **Cosmetic**
 - **Show my armor** (off by default): draws the armor you were wearing on your own character inside the Safari, where the server takes it off. It is only a picture, only for you: nothing is sent, nothing is equipped, and nobody else sees it. Dyes, animated dyes, skins, custom helmets and resource packs that retexture armor are supported.
@@ -71,7 +71,7 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 
 ## Credits
 
-- SBBS is a fork of **Critter Mod** by MrCloudy2 (MIT licence): [add the link to the original project here]. Compared with the original, SBBS adds route navigation, the Hideyho finder, the critter tracker, profit tracking, a new HUD, new screens and themes.
+- SBBS is a fork of **Critter Mod** by MrCloudy2 (MIT licence): https://github.com/MrCloudy2/critterMod. Compared with the original, SBBS adds route navigation, the Hideyho finder, the critter tracker, profit tracking, a new HUD, new screens and themes.
 - Route data from [SkyHanni-REPO](https://github.com/hannibal002/SkyHanni-REPO) by hannibal2 (MIT licence). The Hideyho finder follows the idea of SkyHanni's.
 - Includes [MoulConfig](https://github.com/NotEnoughUpdates/MoulConfig) by the NotEnoughUpdates team (LGPL 3.0 or later).
 
