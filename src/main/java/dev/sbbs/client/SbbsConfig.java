@@ -199,7 +199,7 @@ public class SbbsConfig extends Config {
 				"§fWumpa 1 · Doomspiral 1")
 		@ConfigEditorBoolean
 		@Expose
-		public boolean uniqueOnly = false;
+		public boolean uniqueOnly = true;
 
 		@ConfigOption(
 			name = "Show nearby spawns",
@@ -376,6 +376,15 @@ public class SbbsConfig extends Config {
 		@ConfigEditorBoolean
 		@Expose
 		public boolean showTrades = true;
+
+		@ConfigOption(
+			name = "Online counter",
+			desc = "Show in this screen how many players are online with the mod. " +
+				"§7While on Hypixel, sends the mod's server a random number made at launch, " +
+				"every five minutes: no name, no account.")
+		@ConfigEditorBoolean
+		@Expose
+		public boolean onlineCount = true;
 
 		@ConfigOption(name = "Edit positions", desc = "Drag the boxes that are on screen to move them, and scroll over one to resize it.")
 		@ConfigEditorButton(runnableId = 1, buttonText = "Edit")

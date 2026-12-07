@@ -66,6 +66,7 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 ## Good to know
 
 - The mod requests bazaar prices from Hypixel's public API (`api.hypixel.net`), and checks the latest release on GitHub (`api.github.com`) once per launch. Nothing about you is sent beyond what any request carries. The update check can be turned off in the options.
+- **Online counter:** while on Hypixel, the mod sends its own server (`sbbs-online.gaelpreixy.workers.dev`, source in the `server` folder on GitHub) a random number made at each launch, every five minutes, to count the players online. No name or account is sent. Turn it off with *Online counter* in the Display tab.
 - The creator, GaelPreixy, has a small animated `[SBBS]` badge and coloured name in the tab list, in chat and above their head. Only players with the mod see it.
 
 ## Credits

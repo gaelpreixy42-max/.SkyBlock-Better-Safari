@@ -23,3 +23,5 @@ particles.html
 
 # gradle task output, not source
 logs/
+.wrangler/
+node_modules/

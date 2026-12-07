@@ -8,6 +8,7 @@ import dev.sbbs.client.SbbsCommand;
 import dev.sbbs.client.ProgressHud;
 import dev.sbbs.client.ArmorCosmetic;
 import dev.sbbs.client.ObjectiveHud;
+import dev.sbbs.client.OnlineCount;
 import dev.sbbs.client.nav.Objectives;
 import dev.sbbs.client.ModUsers;
 import dev.sbbs.client.UpdateChecker;
@@ -138,6 +139,7 @@ public class SBBS implements ClientModInitializer {
 			PlayerCountWarning.tick();
 			ModUsers.tick();
 			UpdateChecker.tick();
+			OnlineCount.tick();
 			ArmorCosmetic.tick();
 			ChatQueue.tick();
 			HideyhoSeeker.tick();

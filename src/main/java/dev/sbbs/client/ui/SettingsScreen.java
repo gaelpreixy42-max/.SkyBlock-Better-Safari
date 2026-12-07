@@ -4,6 +4,7 @@ import dev.sbbs.compat.Mc;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.sbbs.client.Colours;
 import dev.sbbs.client.ConfigManager;
+import dev.sbbs.client.OnlineCount;
 import dev.sbbs.client.SbbsConfig;
 import io.github.notenoughupdates.moulconfig.ChromaColour;
 import io.github.notenoughupdates.moulconfig.annotations.Category;
@@ -133,6 +134,11 @@ public final class SettingsScreen extends Screen {
 		g.text(font, Component.literal("§lSBBS §rOptions"), left + 10, top + 9, theme.accentAt(0));
 		Section section = sections.get(Math.min(selected, sections.size() - 1));
 		g.text(font, Component.literal(section.description()), left + SIDEBAR + 8, top + 9, theme.muted());
+		int online = OnlineCount.online();
+		if (online > 0) {
+			String text = "§a● §r" + online + " online";
+			g.text(font, Component.literal(text), left + panelWidth - 10 - font.width(text), top + 9, theme.text());
+		}
 		Draw.line(g, left + 8, top + HEADER - 3, panelWidth - 16, 1);
 
 		int y = top + HEADER + 4;

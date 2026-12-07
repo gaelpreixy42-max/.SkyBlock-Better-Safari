@@ -15,7 +15,6 @@ import dev.sbbs.session.RunHistory;
 import dev.sbbs.session.RunRecord;
 import dev.sbbs.session.SafariSession;
 import dev.sbbs.session.SessionManager;
-import dev.sbbs.session.TrackingMode;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
@@ -331,7 +330,6 @@ public final class Objectives {
 	private static int target(Critter critter) {
 		// Not guaranteed to come, but it has its place at the end of the Forest's list.
 		if (critter == Critters.MACAW) return 1;
-		if (TrackingMode.uniqueOnly()) return USUAL.containsKey(critter.name()) || critter.hasQuota() ? 1 : 0;
 		if (critter.hasQuota()) return critter.spawnQuota();
 		int usual = USUAL.getOrDefault(critter.name(), 0);
 		if (usual == 0) return 0;
