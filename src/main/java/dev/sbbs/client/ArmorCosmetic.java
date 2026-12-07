@@ -1,7 +1,16 @@
 package dev.sbbs.client;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonNull;
+import com.google.gson.JsonObject;
+import com.mojang.serialization.DynamicOps;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -15,10 +24,10 @@ import java.util.Objects;
  * Draws the armor you were wearing on your own character inside the Safari, where the
  * server takes it off you.
  *
- * <p>Purely a picture. Nothing is sent, nothing is put in your inventory or equipped, and
- * nobody else sees it: the pieces are copies of what the game itself told this client
- * you were wearing, kept in memory, and handed to the renderer for your own character
- * only, in the slots that are empty. Dyes and skins come with the copies because they
+ * <p>Purely a picture. Nothing is put in your inventory or equipped, and nothing goes to
+ * Hypixel: the pieces are copies of what the game itself told this client you were
+ * wearing, kept in memory, and handed to the renderer in the slots that are empty. Only
+ * you see them, unless you share them with your party (see {@link ArmorShare}). Dyes and skins come with the copies because they
  * are part of the item. An animated dye is the server changing the colour over time, so
  * the colours seen outside are recorded for one cycle and played back in a loop.
  */
@@ -50,7 +59,7 @@ public final class ArmorCosmetic {
 	}
 
 	/** One piece worn in one slot: the first look at it, and how its look changed. */
-	private static final class Track {
+	static final class Track {
 		final List<ItemStack> frames = new ArrayList<>();
 		final List<Long> offsets = new ArrayList<>();
 		final long started;
@@ -112,10 +121,12 @@ public final class ArmorCosmetic {
 	/** A new world: what the slots hold for the next few seconds is not to be trusted. */
 	public static void onWorldChange() {
 		joinedAt = System.currentTimeMillis();
+		ArmorShare.reset();
 	}
 
 	public static void tick() {
-		if (!ConfigManager.get().cosmetic.showArmor) return;
+		SbbsConfig.CosmeticConfig cosmetic = ConfigManager.get().cosmetic;
+		if (!cosmetic.showArmor && !cosmetic.shareArmor) return;
 		Minecraft client = Minecraft.getInstance();
 		// Safety net: nothing is ever left lent between two frames.
 		release();
@@ -169,20 +180,30 @@ public final class ArmorCosmetic {
 	}
 
 	/**
-	 * Lends the pieces to your own character for the moment its picture is being worked
-	 * out, so the game and any resource pack mod see them exactly as if they were worn:
-	 * the armor layer, player heads and custom head models, dyes, skins and the packs
-	 * that pick a texture from the item's data. Only the empty slots are lent, and
-	 * {@link #end} takes them back before anything else runs. Client side only: an
-	 * equipment change on the client is never sent, and plays nothing there.
+	 * Lends the pieces to a character for the moment its picture is being worked out, so
+	 * the game and any resource pack mod see them exactly as if they were worn: the armor
+	 * layer, player heads and custom head models, dyes, skins and the packs that pick a
+	 * texture from the item's data. Your own character gets what was recorded; a party
+	 * member gets what they share. Only the empty slots are lent, and {@link #end} takes
+	 * them back before anything else runs. Client side only: an equipment change on the
+	 * client is never sent, and plays nothing there.
 	 */
 	public static void begin(Avatar avatar) {
 		release();
-		if (!ConfigManager.get().cosmetic.showArmor || !SafariLocation.inside()) return;
+		if (!SafariLocation.inside()) return;
+		SbbsConfig.CosmeticConfig cosmetic = ConfigManager.get().cosmetic;
+		Track[] worn;
+		if (avatar == Minecraft.getInstance().player) {
+			worn = cosmetic.showArmor ? tracks : null;
+		} else {
+			worn = cosmetic.shareArmor ? ArmorShare.of(avatar.getUUID()) : null;
+		}
+		if (worn == null) return;
+
 		long now = System.currentTimeMillis();
 		if (insideSince == 0) insideSince = now;
 		for (int i = 0; i < SLOTS.length; i++) {
-			Track track = tracks[i];
+			Track track = worn[i];
 			if (track == null || !avatar.getItemBySlot(SLOTS[i]).isEmpty()) continue;
 			ItemStack piece = track.now(now - insideSince);
 			if (piece.isEmpty()) continue;
@@ -190,6 +211,145 @@ public final class ArmorCosmetic {
 			lent |= 1 << i;
 			avatar.setItemSlot(SLOTS[i], piece);
 		}
+	}
+
+	// ---- What is shared, as text ----------------------------------------------------
+
+	/** Different pictures one shared piece may have, dye colour aside. */
+	private static final int MAX_LOOKS = 128;
+	private static final int MAX_SHARED_CHARS = 280_000;
+	/** What of an item's data resource packs pick a texture by; the rest stays here. */
+	private static final String[] LOOK_KEYS = {"id", "skin", "dye_item"};
+
+	/**
+	 * The item reduced to what it looks like: no name, enchantments, identifier of the
+	 * particular piece or anything else. Applied to what is sent and again to what is
+	 * received.
+	 */
+	private static ItemStack looks(ItemStack stack) {
+		ItemStack look = new ItemStack(stack.getItem());
+		keep(stack, look, DataComponents.DYED_COLOR);
+		keep(stack, look, DataComponents.PROFILE);
+		keep(stack, look, DataComponents.ITEM_MODEL);
+		keep(stack, look, DataComponents.TRIM);
+		keep(stack, look, DataComponents.EQUIPPABLE);
+		if (stack.hasFoil()) look.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+
+		CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+		if (data != null) {
+			CompoundTag all = data.copyTag();
+			CompoundTag kept = new CompoundTag();
+			for (String key : LOOK_KEYS) {
+				Tag value = all.get(key);
+				if (value != null) kept.put(key, value);
+			}
+			if (!kept.isEmpty()) look.set(DataComponents.CUSTOM_DATA, CustomData.of(kept));
+		}
+		return look;
+	}
+
+	private static <T> void keep(ItemStack from, ItemStack to, DataComponentType<T> type) {
+		T value = from.get(type);
+		if (value != null) to.set(type, value);
+	}
+
+	/** What was recorded, for {@link ArmorShare} to send; null if there is nothing to send. */
+	static String export(DynamicOps<JsonElement> ops) {
+		String whole = export(ops, MAX_FRAMES);
+		// An animation too large to send is sent still.
+		return whole != null && whole.length() > MAX_SHARED_CHARS ? export(ops, 1) : whole;
+	}
+
+	private static String export(DynamicOps<JsonElement> ops, int most) {
+		JsonArray slots = new JsonArray();
+		boolean any = false;
+		for (Track track : tracks) {
+			JsonObject slot = track == null ? null : exportTrack(track, ops, most);
+			any |= slot != null;
+			slots.add(slot == null ? JsonNull.INSTANCE : slot);
+		}
+		if (!any) return null;
+		JsonObject root = new JsonObject();
+		root.add("slots", slots);
+		return root.toString();
+	}
+
+	private static JsonObject exportTrack(Track track, DynamicOps<JsonElement> ops, int most) {
+		List<ItemStack> distinct = new ArrayList<>();
+		JsonArray items = new JsonArray();
+		JsonArray steps = new JsonArray();
+		for (int i = 0; i < Math.min(most, track.frames.size()); i++) {
+			ItemStack look = looks(track.frames.get(i));
+			if (look.isEmpty()) continue;
+			DyedItemColor dye = look.get(DataComponents.DYED_COLOR);
+			look.remove(DataComponents.DYED_COLOR);
+
+			int index = 0;
+			while (index < distinct.size() && !ItemStack.isSameItemSameComponents(distinct.get(index), look)) index++;
+			if (index == distinct.size()) {
+				if (index >= MAX_LOOKS) continue;
+				JsonElement encoded = ItemStack.CODEC.encodeStart(ops, look).result().orElse(null);
+				if (encoded == null) continue;
+				distinct.add(look);
+				items.add(encoded);
+			}
+			JsonArray step = new JsonArray();
+			step.add(track.offsets.get(i));
+			step.add(index);
+			step.add(dye == null ? -1 : dye.rgb() & 0xFFFFFF);
+			steps.add(step);
+		}
+		if (steps.isEmpty()) return null;
+
+		JsonObject slot = new JsonObject();
+		slot.add("items", items);
+		slot.add("steps", steps);
+		slot.addProperty("cycle", track.closed ? track.cycle : track.offsets.get(track.offsets.size() - 1) + 50);
+		return slot;
+	}
+
+	/** Someone else's shared armor. What cannot be understood is left out. */
+	static Track[] read(JsonObject armor, DynamicOps<JsonElement> ops) {
+		Track[] read = new Track[SLOTS.length];
+		JsonArray slots = armor.getAsJsonArray("slots");
+		for (int i = 0; i < SLOTS.length && i < slots.size(); i++) {
+			if (!slots.get(i).isJsonObject()) continue;
+			try {
+				read[i] = readTrack(slots.get(i).getAsJsonObject(), ops);
+			} catch (RuntimeException broken) {
+				read[i] = null;
+			}
+		}
+		return read;
+	}
+
+	private static Track readTrack(JsonObject slot, DynamicOps<JsonElement> ops) {
+		JsonArray items = slot.getAsJsonArray("items");
+		JsonArray steps = slot.getAsJsonArray("steps");
+		if (items.size() > MAX_LOOKS || steps.isEmpty() || steps.size() > MAX_FRAMES) return null;
+
+		List<ItemStack> distinct = new ArrayList<>();
+		for (JsonElement item : items) {
+			distinct.add(looks(ItemStack.CODEC.parse(ops, item).getOrThrow()));
+		}
+		Track track = null;
+		long offset = 0;
+		for (JsonElement element : steps) {
+			JsonArray step = element.getAsJsonArray();
+			ItemStack frame = distinct.get(step.get(1).getAsInt()).copy();
+			int rgb = step.get(2).getAsInt();
+			if (rgb >= 0) frame.set(DataComponents.DYED_COLOR, new DyedItemColor(rgb & 0xFFFFFF));
+			if (track == null) {
+				track = new Track(frame, 0);
+			} else {
+				offset = Math.max(offset, Math.min(step.get(0).getAsLong(), MAX_CYCLE_MILLIS + 1000));
+				track.frames.add(frame);
+				track.offsets.add(offset);
+			}
+		}
+		track.closed = true;
+		track.cycle = Math.max(offset + 50, Math.min(slot.get("cycle").getAsLong(), MAX_CYCLE_MILLIS + 1000));
+		return track;
 	}
 
 	/**

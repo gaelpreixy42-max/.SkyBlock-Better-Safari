@@ -51,6 +51,15 @@ public final class SbbsCommand {
 				openScreen();
 				return 1;
 			})
+			// For the mod's creator only; for anyone else it does not exist. The server
+			// checks who is asking for itself, so changing this opens nothing.
+			.then(ClientCommands.literal("admin")
+				.requires(source -> AdminScreen.isCreator())
+				.executes(ctx -> {
+					// A tick later, once the chat the command was typed in has closed.
+					Minecraft.getInstance().execute(() -> Mc.setScreen(new AdminScreen()));
+					return 1;
+				}))
 			.then(ClientCommands.literal("text").executes(ctx -> {
 				summary(ctx.getSource());
 				return 1;

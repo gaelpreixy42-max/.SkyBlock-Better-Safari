@@ -380,8 +380,8 @@ public class SbbsConfig extends Config {
 		@ConfigOption(
 			name = "Online counter",
 			desc = "Show in this screen how many players are online with the mod. " +
-				"§7While on Hypixel, sends the mod's server a random number made at launch, " +
-				"every five minutes: no name, no account.")
+				"§7While on Hypixel, sends the mod's server a random number kept on your computer and the mod's version, " +
+				"every two minutes and when this screen opens: no name, no account.")
 		@ConfigEditorBoolean
 		@Expose
 		public boolean onlineCount = true;
@@ -923,12 +923,22 @@ public class SbbsConfig extends Config {
 			name = "Show my armor",
 			desc = "Draw the armor you were wearing on your own character inside the Safari, " +
 				"where the server takes it off.\n" +
-				"§7Only a picture, only for you: nothing is sent, nothing is equipped and no one else " +
-				"sees it. Dyes, animated dyes and skins are kept. It is the armor seen before " +
+				"§7Only a picture, only for you: nothing is equipped, and no one else sees it " +
+				"unless you share it below. Dyes, animated dyes and skins are kept. It is the armor seen before " +
 				"arriving, so it is not shown if the game was started inside the Safari.")
 		@ConfigEditorBoolean
 		@Expose
 		public boolean showArmor = false;
+
+		@ConfigOption(
+			name = "Share armor with party",
+			desc = "In the Safari, see the armor of party members who run the mod with this on, " +
+				"and let them see yours.\n" +
+				"§7Sends the mod's server your account's identifier, proven by your Mojang certificate, and what your " +
+				"armor looks like; it is forgotten after 15 minutes. Needs Mod user tags (Party tab).")
+		@ConfigEditorBoolean
+		@Expose
+		public boolean shareArmor = false;
 	}
 
 	public static class PartyConfig {

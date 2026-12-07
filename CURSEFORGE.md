@@ -34,7 +34,8 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 - Other people running the mod get a small `[SBBS]` after their name, inside and outside the Safari (an option limits it to the Safari). In a party, the mod sends one short line to party chat on arrival in the Safari to say it is running. Can be turned off.
 
 **Cosmetic**
-- **Show my armor** (off by default): draws the armor you were wearing on your own character inside the Safari, where the server takes it off. It is only a picture, only for you: nothing is sent, nothing is equipped, and nobody else sees it. Dyes, animated dyes, skins, custom helmets and resource packs that retexture armor are supported.
+- **Show my armor** (off by default): draws the armor you were wearing on your own character inside the Safari, where the server takes it off. It is only a picture: nothing is equipped, nothing goes to Hypixel, and nobody else sees it unless you share it. Dyes, animated dyes, skins, custom helmets and resource packs that retexture armor are supported.
+- **Share armor with party** (off by default): party members who run the mod with this on see each other's armor in the Safari. Resource pack textures show if the viewer has the same pack.
 
 **Updates**
 - A message in chat with a download button when a newer version is released.
@@ -66,7 +67,8 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 ## Good to know
 
 - The mod requests bazaar prices from Hypixel's public API (`api.hypixel.net`), and checks the latest release on GitHub (`api.github.com`) once per launch. Nothing about you is sent beyond what any request carries. The update check can be turned off in the options.
-- **Online counter:** while on Hypixel, the mod sends its own server (`sbbs-online.gaelpreixy.workers.dev`, source in the `server` folder on GitHub) a random number made at each launch, every five minutes, to count the players online. No name or account is sent. Turn it off with *Online counter* in the Display tab.
+- **Online counter:** while on Hypixel, the mod sends its own server (`sbbs-online.gaelpreixy.workers.dev`, source in the `server` folder on GitHub) a random number made once and kept in `config/sbbs-id.txt`, every two minutes and when you open the options screen (and says when you leave), to count the players online, with the mod's version, so the creator can see which versions are in use. No name or account is sent. Turn it off with *Online counter* in the Display tab.
+- **Share armor with party** (only if you turn it on): in the Safari, with a party member who runs the mod, it sends the same server your account identifier (UUID) and what your armor looks like (item type, dye, head skin, trim, glint, SkyBlock item type and skin id; no names, enchantments or identifiers of your pieces). It checks it is really you with the certificate Mojang gives your game for chat signing; the private key and your account token never leave your computer. Armor is forgotten after 15 minutes. Anyone using this option could ask for it by your UUID, though the mod only asks about your party.
 - The creator, GaelPreixy, has a small animated `[SBBS]` badge and coloured name in the tab list, in chat and above their head. Only players with the mod see it.
 
 ## Credits

@@ -72,6 +72,7 @@ public final class SettingsScreen extends Screen {
 	public SettingsScreen(Screen parent) {
 		super(Component.literal("SkyBlock Better Safari"));
 		this.parent = parent;
+		OnlineCount.refresh();
 		SbbsConfig config = ConfigManager.get();
 		for (Field field : SbbsConfig.class.getFields()) {
 			Category category = field.getAnnotation(Category.class);

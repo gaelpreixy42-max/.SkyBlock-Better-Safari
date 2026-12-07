@@ -41,7 +41,8 @@ MIT licence (see [LICENSE](LICENSE)).
 - Cosmetic option "Show my armor": draws the armor you were wearing on your own character inside the Safari, custom helmets included (picture only, for you only; dyes, animated dyes and skins kept)
 - Optional objectives per biome, with a route (off by default; `J` skips one)
 - A HUDs tab to choose which panels are shown
-- Online counter in the options screen (sends only a random number made at launch; can be turned off)
+- Online counter in the options screen (sends a random number kept on your computer and the mod version; can be turned off)
+- Optional sharing of your cosmetic armor with party members who run the mod (off by default)
 - Profit is paused on the alpha server
 - Animated red-and-black `[SBBS]` tag for the creator
 - Session profit panel: shards, Safari Essence and Rainbow Feathers at bazaar prices, with coins per

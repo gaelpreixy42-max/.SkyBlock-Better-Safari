@@ -7,6 +7,7 @@ import dev.sbbs.client.ChatQueue;
 import dev.sbbs.client.SbbsCommand;
 import dev.sbbs.client.ProgressHud;
 import dev.sbbs.client.ArmorCosmetic;
+import dev.sbbs.client.ArmorShare;
 import dev.sbbs.client.ObjectiveHud;
 import dev.sbbs.client.OnlineCount;
 import dev.sbbs.client.nav.Objectives;
@@ -141,6 +142,7 @@ public class SBBS implements ClientModInitializer {
 			UpdateChecker.tick();
 			OnlineCount.tick();
 			ArmorCosmetic.tick();
+			ArmorShare.tick();
 			ChatQueue.tick();
 			HideyhoSeeker.tick();
 			Navigator.tick();
@@ -156,6 +158,7 @@ public class SBBS implements ClientModInitializer {
 			ConfigManager.save();
 			ProfitTracker.stop();
 			Objectives.save();
+			OnlineCount.stop();
 		});
 
 		// Hypixel never says you have left the Safari, but moving island reconnects, so
