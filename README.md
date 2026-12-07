@@ -6,7 +6,10 @@ A client-side Fabric mod for Hypixel SkyBlock's **Critter Safari**, for Minecraf
 Built on [Critter Mod](https://github.com/MrCloudy2/critterMod): it includes that mod's features, reworked and
 improved, and adds many of its own.
 
-MIT licence (see [LICENSE](LICENSE)).
+Not affiliated with or endorsed by Hypixel, Mojang or Microsoft. Use it at your own risk and check
+Hypixel's rules on modifications.
+
+What the mod sends, and why: [PRIVACY.md](PRIVACY.md). MIT licence (see [LICENSE](LICENSE)).
 
 ## Screenshots
 
