@@ -3,6 +3,9 @@
 A client-side Fabric mod for Hypixel SkyBlock's **Critter Safari**, for Minecraft **26.3**,
 **26.2** and **26.1.2**.
 
+Built on [Critter Mod](https://github.com/MrCloudy2/critterMod): it includes that mod's features, reworked and
+improved, and adds many of its own.
+
 MIT licence (see [LICENSE](LICENSE)).
 
 ## Screenshots

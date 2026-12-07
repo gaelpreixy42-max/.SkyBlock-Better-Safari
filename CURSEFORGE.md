@@ -2,6 +2,8 @@
 
 A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: guided routes, a clean HUD, profit tracking and statistics for your runs.
 
+**Built on Critter Mod:** SBBS includes the features of [Critter Mod](https://github.com/MrCloudy2/critterMod), reworked and improved, and adds many of its own. Its commands are found under `/sbbs`.
+
 *Not affiliated with or endorsed by Hypixel, Mojang or Microsoft. Use it at your own risk and check Hypixel's rules on modifications.*
 
 ## Features
@@ -73,7 +75,7 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 
 ## Credits
 
-- SBBS is a fork of **Critter Mod** by MrCloudy2 (MIT licence): https://github.com/MrCloudy2/critterMod. Compared with the original, SBBS adds route navigation, the Hideyho finder, the critter tracker, profit tracking, a new HUD, new screens and themes.
+- SBBS is a fork of **Critter Mod** by MrCloudy2 (MIT licence): https://github.com/MrCloudy2/critterMod. SBBS keeps the original's features, changes and improves them, and adds route navigation, the Hideyho finder, the critter tracker, profit tracking, a new HUD, new screens and themes.
 - Route data from [SkyHanni-REPO](https://github.com/hannibal002/SkyHanni-REPO) by hannibal2 (MIT licence). The Hideyho finder follows the idea of SkyHanni's.
 - Includes [MoulConfig](https://github.com/NotEnoughUpdates/MoulConfig) by the NotEnoughUpdates team (LGPL 3.0 or later).
 
