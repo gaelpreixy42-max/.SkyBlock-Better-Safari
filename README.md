@@ -39,6 +39,8 @@ MIT licence (see [LICENSE](LICENSE)).
 - Other people running the mod get `[SBBS]` after their name (it says so in party chat on arrival; options "Tag other mod users" and "Tag outside the Safari")
 - Update notice in chat with a download button (option "New version")
 - Cosmetic option "Show my armor": draws the armor you were wearing on your own character inside the Safari, custom helmets included (picture only, for you only; dyes, animated dyes and skins kept)
+- Optional objectives per biome, with a route (off by default; `J` skips one)
+- A HUDs tab to choose which panels are shown
 - Profit is paused on the alpha server
 - Animated red-and-black `[SBBS]` tag for the creator
 - Session profit panel: shards, Safari Essence and Rainbow Feathers at bazaar prices, with coins per

@@ -40,7 +40,7 @@ public final class ProgressHud implements HudElement {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
 		SbbsConfig config = ConfigManager.get();
-		if (!config.display.hudEnabled) return;
+		if (!config.display.hudEnabled || !config.display.showProgress) return;
 
 		Minecraft client = Minecraft.getInstance();
 		if (client.player == null || Mc.hudHidden()) return;

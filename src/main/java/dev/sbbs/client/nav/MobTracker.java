@@ -123,7 +123,7 @@ public final class MobTracker {
 			best.sparkling ? 0xFFFFD700 : 0xFF000000 | best.critter.rarity().colour(),
 			best.box, best.now);
 
-		if (target == null || !nav.trackerLine || Navigator.active()) {
+		if (target == null || !nav.trackerLine || Navigator.active() || Objectives.routing()) {
 			line = List.of();
 		} else if (line.isEmpty() || ticks++ % 5 == 0) {
 			Vec3 centre = target.box().getCenter();
@@ -141,7 +141,7 @@ public final class MobTracker {
 		Vec3 centre = shown.box().getCenter();
 		float width = ConfigManager.get().navigation.routeWidth * 0.5f;
 
-		if (ConfigManager.get().navigation.trackerLine && !Navigator.active()) {
+		if (ConfigManager.get().navigation.trackerLine && !Navigator.active() && !Objectives.routing()) {
 			Route.draw(line, shown.colour());
 		}
 		// Drawn through the terrain only so it does not flicker; it never follows a

@@ -46,7 +46,7 @@ public enum HudBox {
 
 		@Override
 		public boolean enabled() {
-			return ConfigManager.get().display.hudEnabled;
+			return ConfigManager.get().display.hudEnabled && ConfigManager.get().display.showProgress;
 		}
 	},
 
@@ -147,6 +147,40 @@ public enum HudBox {
 		public boolean enabled() {
 			SbbsConfig config = ConfigManager.get();
 			return config.display.hudEnabled && config.profit.enabled && config.profit.showPanel;
+		}
+	},
+
+	OBJECTIVE("Objective", ObjectiveHud::buildPanel) {
+		@Override
+		public float x() {
+			return ConfigManager.get().display.objectiveX;
+		}
+
+		@Override
+		public float y() {
+			return ConfigManager.get().display.objectiveY;
+		}
+
+		@Override
+		public float scale() {
+			return ConfigManager.get().display.objectiveScale;
+		}
+
+		@Override
+		public void setPosition(float x, float y) {
+			ConfigManager.get().display.objectiveX = x;
+			ConfigManager.get().display.objectiveY = y;
+		}
+
+		@Override
+		public void setScale(float scale) {
+			ConfigManager.get().display.objectiveScale = scale;
+		}
+
+		@Override
+		public boolean enabled() {
+			SbbsConfig config = ConfigManager.get();
+			return config.display.hudEnabled && config.objectives.enabled && config.objectives.panel;
 		}
 	};
 

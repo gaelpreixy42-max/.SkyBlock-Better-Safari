@@ -140,6 +140,10 @@ public class SbbsConfig extends Config {
 	@Expose
 	public PartyConfig party = new PartyConfig();
 
+	@Category(name = "Objectives", desc = "One thing to do at a time in each biome")
+	@Expose
+	public ObjectiveConfig objectives = new ObjectiveConfig();
+
 	@Category(name = "Cosmetic", desc = "Looks only: nothing here changes the game")
 	@Expose
 	public CosmeticConfig cosmetic = new CosmeticConfig();
@@ -154,10 +158,15 @@ public class SbbsConfig extends Config {
 
 	public static class DisplayConfig {
 
-		@ConfigOption(name = "Progress HUD", desc = "Top-left panel: where you are, a square for every species, and your route.")
+		@ConfigOption(name = "All HUD panels", desc = "The main switch: off, no panel is shown at all.")
 		@ConfigEditorBoolean
 		@Expose
 		public boolean hudEnabled = true;
+
+		@ConfigOption(name = "Progress HUD", desc = "Top-left panel: where you are, a square for every species, and your route.")
+		@ConfigEditorBoolean
+		@Expose
+		public boolean showProgress = true;
 
 		@ConfigOption(
 			name = "Show where",
@@ -492,6 +501,15 @@ public class SbbsConfig extends Config {
 		public float profitX = 0.994f;
 		@Expose
 		public float profitY = 0.38f;
+
+		@Expose
+		public float objectiveX = 0.994f;
+
+		@Expose
+		public float objectiveY = 0.62f;
+
+		@Expose
+		public float objectiveScale = HudBox.DEFAULT_SCALE;
 		@Expose
 		public float profitScale = HudBox.DEFAULT_SCALE;
 	}
@@ -865,6 +883,29 @@ public class SbbsConfig extends Config {
 		@ConfigEditorBoolean
 		@Expose
 		public boolean traderAlerts = true;
+	}
+
+	public static class ObjectiveConfig {
+
+		@ConfigOption(
+			name = "Objectives",
+			desc = "In each biome, show one species to catch at a time, like Foxtrot 2/7, then the next. " +
+				"§7Where no fixed number spawns, the target is what your runs usually give. J skips one.")
+		@ConfigEditorBoolean
+		@Expose
+		public boolean enabled = false;
+
+		@ConfigOption(
+			name = "Route to the objective",
+			desc = "A line to one you have in sight, or to a place where you have seen the species before.")
+		@ConfigEditorBoolean
+		@Expose
+		public boolean route = true;
+
+		@ConfigOption(name = "Objective panel", desc = "The box with the current objective.")
+		@ConfigEditorBoolean
+		@Expose
+		public boolean panel = true;
 	}
 
 	public static class CosmeticConfig {

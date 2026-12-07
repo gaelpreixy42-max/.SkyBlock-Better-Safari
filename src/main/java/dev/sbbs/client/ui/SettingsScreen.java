@@ -48,7 +48,11 @@ public final class SettingsScreen extends Screen {
 		}
 	}
 
-	private record Section(String name, String description, Object holder) {
+	private record Section(String name, String description, List<Entry> entries) {
+	}
+
+	/** One setting, and the object it lives in. */
+	private record Entry(Object holder, Field field) {
 	}
 
 	private static int selected;
@@ -71,7 +75,42 @@ public final class SettingsScreen extends Screen {
 		for (Field field : SbbsConfig.class.getFields()) {
 			Category category = field.getAnnotation(Category.class);
 			if (category == null) continue;
-			sections.add(new Section(category.name(), category.desc(), read(field, config)));
+			Object holder = read(field, config);
+			List<Entry> entries = new ArrayList<>();
+			for (Field setting : holder.getClass().getFields()) {
+				if (setting.getAnnotation(ConfigOption.class) != null) entries.add(new Entry(holder, setting));
+			}
+			sections.add(new Section(category.name(), category.desc(), entries));
+		}
+		gatherHuds(config);
+	}
+
+	/**
+	 * Moves every panel's switch into one tab. The settings stay where they are saved; only
+	 * where they are listed changes.
+	 */
+	private void gatherHuds(SbbsConfig config) {
+		List<Entry> huds = new ArrayList<>();
+		add(huds, config.display, "hudEnabled");
+		add(huds, config.display, "showProgress");
+		add(huds, config.display, "showMissing");
+		add(huds, config.display, "showTrades");
+		add(huds, config.profit, "showPanel");
+		add(huds, config.profit, "showTotal");
+		add(huds, config.objectives, "panel");
+		add(huds, config.display, "editPositions");
+		for (Section section : sections) {
+			section.entries().removeIf(entry -> huds.stream().anyMatch(
+				hud -> hud.holder() == entry.holder() && hud.field().equals(entry.field())));
+		}
+		sections.add(0, new Section("HUDs", "Which panels are on screen", huds));
+	}
+
+	private static void add(List<Entry> into, Object holder, String name) {
+		try {
+			into.add(new Entry(holder, holder.getClass().getField(name)));
+		} catch (NoSuchFieldException renamed) {
+			throw new IllegalStateException(renamed);
 		}
 	}
 
@@ -120,10 +159,9 @@ public final class SettingsScreen extends Screen {
 		int listBottom = top + panelHeight - 6;
 		g.enableScissor(listLeft, listTop, listLeft + listWidth, listBottom);
 		int rowY = listTop + 2 - (int) scroll;
-		for (Field field : section.holder().getClass().getFields()) {
-			ConfigOption option = field.getAnnotation(ConfigOption.class);
-			if (option == null) continue;
-			rowY = option(g, section.holder(), field, option, listLeft, rowY, listWidth, mouseX, mouseY);
+		for (Entry entry : section.entries()) {
+			ConfigOption option = entry.field().getAnnotation(ConfigOption.class);
+			rowY = option(g, entry.holder(), entry.field(), option, listLeft, rowY, listWidth, mouseX, mouseY);
 		}
 		g.disableScissor();
 		maxScroll = Math.max(0, rowY + (int) scroll - listBottom);

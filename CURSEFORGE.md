@@ -16,7 +16,10 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 **HUD and statistics**
 - A field guide panel with one square per species, and a list of targets for your current biome.
 - A run screen (**K**) with a log, species totals, personal bests and CSV export.
-- Five themes, a movable HUD and its own options screen. The HUD is hidden at the Safari Entrance and shown at the centre.
+- Five themes, a movable HUD and its own options screen. Choose which panels are shown, from the options or the position editor. The HUD is hidden at the Safari Entrance and shown at the centre.
+
+**Objectives**
+- Optional (off by default): in each biome, one species to catch at a time, like `Foxtrot 2/7`, then the next one, with a route to it. `J` skips it.
 
 **Profit**
 - A profit panel: shards, Safari Essence and Rainbow Feathers at bazaar prices, with coins per hour, for the session and for all your runs together (kept across restarts).

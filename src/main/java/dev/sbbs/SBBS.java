@@ -7,6 +7,8 @@ import dev.sbbs.client.ChatQueue;
 import dev.sbbs.client.SbbsCommand;
 import dev.sbbs.client.ProgressHud;
 import dev.sbbs.client.ArmorCosmetic;
+import dev.sbbs.client.ObjectiveHud;
+import dev.sbbs.client.nav.Objectives;
 import dev.sbbs.client.ModUsers;
 import dev.sbbs.client.UpdateChecker;
 import dev.sbbs.client.PlayerCountWarning;
@@ -140,6 +142,7 @@ public class SBBS implements ClientModInitializer {
 			ChatQueue.tick();
 			HideyhoSeeker.tick();
 			Navigator.tick();
+			Objectives.tick();
 			MobTracker.tick();
 			WaypointRenderer.tick();
 			Keys.tick();
@@ -150,6 +153,7 @@ public class SBBS implements ClientModInitializer {
 		ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {
 			ConfigManager.save();
 			ProfitTracker.stop();
+			Objectives.save();
 		});
 
 		// Hypixel never says you have left the Safari, but moving island reconnects, so
@@ -160,6 +164,7 @@ public class SBBS implements ClientModInitializer {
 			HideyhoSeeker.reset();
 			Navigator.stop();
 			MobTracker.reset();
+			Objectives.reset();
 			PlayerCountWarning.reset();
 			ModUsers.reset();
 			ArmorCosmetic.onWorldChange();
@@ -170,6 +175,7 @@ public class SBBS implements ClientModInitializer {
 			HideyhoSeeker.reset();
 			Navigator.stop();
 			MobTracker.reset();
+			Objectives.reset();
 			PlayerCountWarning.reset();
 			ModUsers.reset();
 			ArmorCosmetic.onWorldChange();
@@ -209,6 +215,10 @@ public class SBBS implements ClientModInitializer {
 			new ProfitHud());
 		HudElementRegistry.attachElementBefore(
 			VanillaHudElements.CHAT,
+			Identifier.fromNamespaceAndPath(MOD_ID, "objective"),
+			new ObjectiveHud());
+		HudElementRegistry.attachElementBefore(
+			VanillaHudElements.CHAT,
 			Identifier.fromNamespaceAndPath(MOD_ID, "encounter_alerts"),
 			new EncounterAlerts());
 		HudElementRegistry.attachElementBefore(
@@ -219,6 +229,7 @@ public class SBBS implements ClientModInitializer {
 		WaypointRenderer.register();
 		Navigator.register();
 		MobTracker.register();
+		Objectives.register();
 		Keys.register();
 
 		// Past runs live next to the settings, as plain JSON, so they survive updates
@@ -228,6 +239,7 @@ public class SBBS implements ClientModInitializer {
 		adoptCritterModRuns(configDir.resolve("crittermod-runs.json"), runs);
 		RunHistory.load(runs);
 		ProfitTracker.load(configDir.resolve("sbbs-profit.json"));
+		Objectives.load(configDir.resolve("sbbs-spots.json"));
 
 		LOGGER.info("Critter Safari tracker ready");
 	}

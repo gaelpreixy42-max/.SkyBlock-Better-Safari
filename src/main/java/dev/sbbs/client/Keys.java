@@ -5,6 +5,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.sbbs.SBBS;
 import dev.sbbs.client.nav.NavScreen;
 import dev.sbbs.client.nav.Navigator;
+import dev.sbbs.client.nav.Objectives;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -46,7 +47,8 @@ public final class Keys {
 			Mc.setScreen(new NavScreen());
 		}
 		while (skip.consumeClick()) {
-			Navigator.skip();
+			if (Navigator.active()) Navigator.skip();
+			else Objectives.skip();
 		}
 	}
 
