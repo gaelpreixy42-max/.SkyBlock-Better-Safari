@@ -42,6 +42,11 @@ public final class SafariGraph {
 			this.name = name;
 		}
 
+		/** The points this one connects to. */
+		public Set<Integer> neighbourIds() {
+			return neighbours.keySet();
+		}
+
 		public double distanceTo(double px, double py, double pz) {
 			double dx = x + 0.5 - px;
 			double dy = y - py;
@@ -84,6 +89,11 @@ public final class SafariGraph {
 			throw new UncheckedIOException(failed);
 		}
 		return nodes;
+	}
+
+	/** Every point, for drawing the map. */
+	public static java.util.Collection<Node> all() {
+		return nodes().values();
 	}
 
 	public static Node get(int id) {

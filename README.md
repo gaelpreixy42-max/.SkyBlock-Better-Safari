@@ -32,6 +32,7 @@ What the mod sends, and why: [PRIVACY.md](PRIVACY.md). MIT licence (see [LICENSE
 
 - **Navigation** (**H**): routes along the Safari's paths to Hideyho's hiding places, the bells,
   floor drops, each biome, the Birdfeeder, the ritual and the gem podiums. **J** skips a spot
+- **Safari map** (**M**): the paths seen from above with your position; click a spot to be led there
 - **Hideyho finder**: starts by itself when Hideyho says not to peek
 - A tracker for the closest critter you have seen (sight only, never through walls)
 - Hideonwall perch waypoints visible through walls from the whole Safari
@@ -58,7 +59,7 @@ What the mod sends, and why: [PRIVACY.md](PRIVACY.md). MIT licence (see [LICENSE
 - Creator badge in the tab list, in chat and above the head for GaelPreixy, seen by players who have SBBS
 - Imports a Critter Mod run history on first launch
 
-Do not install it together with Critter Mod. With SkyHanni installed, turn off one of the two
+You do not need Critter Mod: SBBS includes its features. If both are installed, SBBS switches Critter Mod off. With SkyHanni installed, turn off one of the two
 Hideyho finders.
 
 ## Credits

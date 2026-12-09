@@ -91,6 +91,7 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 
 **Navigation**
 - Press **H** to get the shortest walking route along the Safari's paths to Hideyho's hiding places, the bells, floor drops, each biome, the Birdfeeder, the ritual or the gem podiums. **J** skips a spot.
+- A **Safari map** (**M**): the Safari's paths seen from above, with where you are. Click a spot to be led there with a route; right-click stops it.
 - A Hideyho finder that starts by itself when Hideyho tells you not to peek.
 - A tracker for the closest critter **you have seen**. Critters are picked up by sight only, never behind walls.
 - Hideonwall perch waypoints. These are fixed positions and are drawn through walls.
@@ -142,6 +143,7 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 | J | Skip the current spot |
 | N | Show or hide marks |
 | Y | SBBS chat |
+| M | Safari map |
 
 `/sbbs help` lists all commands.
 
@@ -154,7 +156,7 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 
 - **Required:** Fabric API, Fabric Language Kotlin
 - **Optional:** Mod Menu
-- **Do not install together with Critter Mod.** Your Critter Mod run history is imported on first launch.
+- **Critter Mod:** you do not need it, SBBS includes its features. If both are installed, SBBS switches Critter Mod off and says so in chat; remove Critter Mod when you can. Your Critter Mod run history is imported on first launch.
 - If you also use SkyHanni, turn off one of the two Hideyho finders.
 
 ## Good to know

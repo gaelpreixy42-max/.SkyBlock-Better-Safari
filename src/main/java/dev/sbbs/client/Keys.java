@@ -20,6 +20,7 @@ public final class Keys {
 	private static KeyMapping skip;
 	private static KeyMapping chat;
 	private static KeyMapping finder;
+	private static KeyMapping map;
 
 	private Keys() {
 	}
@@ -37,6 +38,8 @@ public final class Keys {
 			new KeyMapping("key.sbbs.skip", InputConstants.KEY_J, category));
 		chat = KeyMappingHelper.registerKeyMapping(
 			new KeyMapping("key.sbbs.chat", InputConstants.KEY_Y, category));
+		map = KeyMappingHelper.registerKeyMapping(
+			new KeyMapping("key.sbbs.map", InputConstants.KEY_M, category));
 		finder = KeyMappingHelper.registerKeyMapping(
 			new KeyMapping("key.sbbs.finder", InputConstants.UNKNOWN.getValue(), category));
 	}
@@ -48,6 +51,9 @@ public final class Keys {
 		}
 		while (chat.consumeClick()) {
 			ChatScreen.open();
+		}
+		while (map.consumeClick()) {
+			Mc.setScreen(new dev.sbbs.client.nav.MapScreen());
 		}
 		while (finder.consumeClick()) {
 			PartyFinderScreen.open();

@@ -75,6 +75,8 @@ import java.nio.file.Path;
  */
 public class SBBS implements ClientModInitializer {
 
+	private static boolean critterNoticeShown;
+
 	public static final String MOD_ID = "sbbs";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
@@ -182,6 +184,10 @@ public class SBBS implements ClientModInitializer {
 			PlayerCountWarning.reset();
 			ModUsers.reset();
 			ArmorCosmetic.onWorldChange();
+			if (!critterNoticeShown && FabricLoader.getInstance().isModLoaded("crittermod")) {
+				critterNoticeShown = true;
+				dev.sbbs.client.Chat.say("Critter Mod is installed too. SBBS has taken over and switched it off; you can remove Critter Mod.");
+			}
 		});
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			SafariLocation.onWorldChange();
