@@ -31,6 +31,11 @@ public final class Mc {
 		return Minecraft.getInstance().options.hideGui;
 	}
 
+	/** The screen on show, or null while playing. */
+	public static Screen screen() {
+		return Minecraft.getInstance().screen;
+	}
+
 	public static void setScreen(Screen screen) {
 		Minecraft.getInstance().setScreen(screen);
 	}

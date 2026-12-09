@@ -101,6 +101,8 @@ public class SbbsConfig extends Config {
 
 	/** Runnable id for the "Edit positions" button in the Display category. */
 	private static final int EDIT_POSITIONS = 1;
+	/** Runnable id for the "Open the chat" button in the Chat category. */
+	private static final int OPEN_CHAT = 2;
 
 	@Override
 	public void executeRunnable(int runnableId) {
@@ -108,12 +110,16 @@ public class SbbsConfig extends Config {
 			HudEditorScreen.open();
 			return;
 		}
+		if (runnableId == OPEN_CHAT) {
+			ChatScreen.open();
+			return;
+		}
 		super.executeRunnable(runnableId);
 	}
 
 	@Override
 	public boolean isValidRunnable(int runnableId) {
-		return runnableId == EDIT_POSITIONS || super.isValidRunnable(runnableId);
+		return runnableId == EDIT_POSITIONS || runnableId == OPEN_CHAT || super.isValidRunnable(runnableId);
 	}
 
 	@Expose
@@ -147,6 +153,10 @@ public class SbbsConfig extends Config {
 	@Category(name = "Cosmetic", desc = "Looks only: nothing here changes the game")
 	@Expose
 	public CosmeticConfig cosmetic = new CosmeticConfig();
+
+	@Category(name = "Chat", desc = "Talk with the other players who use this mod")
+	@Expose
+	public ChatConfig chat = new ChatConfig();
 
 	@Category(name = "Profit", desc = "What the shards are worth")
 	@Expose
@@ -605,7 +615,7 @@ public class SbbsConfig extends Config {
 		@ConfigOption(name = "Theme", desc = "Colours of the panels, alerts and screens.")
 		@ConfigEditorDropdown(values = {"Aurora", "Safari", "Neon", "Glass", "Minimal"})
 		@Expose
-		public int theme = 0;
+		public int theme = 4;
 
 		@ConfigOption(name = "Background opacity", desc = "How solid the panels are.")
 		@ConfigEditorSlider(minValue = 0.2f, maxValue = 1f, minStep = 0.05f)
@@ -814,7 +824,7 @@ public class SbbsConfig extends Config {
 		@ConfigOption(name = "Biome complete", desc = "Announce \"<Biome> cleared\" once every species there has been caught by someone.")
 		@ConfigEditorBoolean
 		@Expose
-		public boolean biomeDoneNotify = false;
+		public boolean biomeDoneNotify = true;
 
 		@ConfigOption(
 			name = "All but Macaw",
@@ -823,12 +833,12 @@ public class SbbsConfig extends Config {
 				"§7usually the real finish line.")
 		@ConfigEditorBoolean
 		@Expose
-		public boolean allButMacawNotify = false;
+		public boolean allButMacawNotify = true;
 
 		@ConfigOption(name = "Everything done", desc = "Announce \"Safari complete\" once all 37 species have been caught by someone.")
 		@ConfigEditorBoolean
 		@Expose
-		public boolean allDoneNotify = false;
+		public boolean allDoneNotify = true;
 
 		@ConfigOption(
 			name = "New version",
@@ -894,6 +904,38 @@ public class SbbsConfig extends Config {
 		public boolean traderAlerts = true;
 	}
 
+	public static class ChatConfig {
+
+		@ConfigOption(
+			name = "Join the chat",
+			desc = "A chat for everyone who uses this mod, apart from Hypixel's.\n" +
+				"§7Joining sends the mod's server your Minecraft name and identifier, proven by your Mojang\n" +
+				"§7certificate, and what you write, which every player in the chat can read. The last hours\n" +
+				"§7are kept so that newcomers can catch up. Turn it off to leave.")
+		@ConfigEditorBoolean
+		@Expose
+		public boolean enabled = false;
+
+		@ConfigOption(name = "Open the chat", desc = "Also on the pause menu, the run screen and the chat key (Controls).")
+		@ConfigEditorButton(runnableId = 2, buttonText = "Open")
+		@Expose
+		public boolean open = false;
+
+		@ConfigOption(name = "Message pop-up", desc = "A small notice at the top right when someone writes in the chat and it is not open.")
+		@ConfigEditorBoolean
+		@Expose
+		public boolean notify = true;
+
+		@ConfigOption(name = "Message sound", desc = "A short beep with each new message while the chat is not open.")
+		@ConfigEditorBoolean
+		@Expose
+		public boolean sound = true;
+
+		/** Names, in lower case, whose lines are not shown. Edited with /sbbs chat mute. */
+		@Expose
+		public java.util.List<String> muted = new java.util.ArrayList<>();
+	}
+
 	public static class ObjectiveConfig {
 
 		@ConfigOption(
@@ -945,11 +987,30 @@ public class SbbsConfig extends Config {
 
 		@ConfigOption(
 			name = "Party finder",
-			desc = "Show Safari adverts from this lobby's chat (\"saf 2/4\") with a button to join. " +
-				"§7Only the lobby you are in can be heard, and nothing is sent until you click, which sends /p.")
+			desc = "Show Safari adverts (\"saf 2/4\") with a button to join, only in Torrhus Canyon, and open the " +
+				"party finder (/sbbs pf). §7If you joined the chat, adverts seen by other players of the mod are " +
+				"shown too, and yours are shared (a name and a number). Nothing invites anyone until you click.")
 		@ConfigEditorBoolean
 		@Expose
 		public boolean partyFinder = false;
+
+		@ConfigOption(
+			name = "List my party when I advertise",
+			desc = "At the Safari entrance in Torrhus Canyon, when you say \"Safari\", \"1/4\", \"FC\", \"unique\"... in " +
+				"the chat, your party is listed in the party finder for you. §7Needs the chat joined and the party " +
+				"finder on. Only the listing is shared, never what you said.")
+		@ConfigEditorBoolean
+		@Expose
+		public boolean autoList = true;
+
+		@ConfigOption(
+			name = "Invite automatically",
+			desc = "While your party is listed in the party finder, invite (/p) a player who asks to join it, " +
+				"as long as there is a free seat. §7Only players who clicked your party in the finder can trigger it, " +
+				"once a minute each. Off: you get an [Invite] button instead.")
+		@ConfigEditorBoolean
+		@Expose
+		public boolean autoInvite = true;
 
 		// Each announcement chooses its own audience: a party wants the encounter
 		// stages, while a Macaw or a spare trade is worth the whole island hearing.

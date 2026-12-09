@@ -176,6 +176,19 @@ public final class CreatorBadge {
 		return state[2];
 	}
 
+	/**
+	 * The colour of one letter of an {@code OWNER} tag in the chat: the same red and black,
+	 * on the same wave, as the creator's {@code [SBBS]}.
+	 */
+	static int ownerTagColour(int letter) {
+		return tagColourAt(TAG_AT + letter);
+	}
+
+	/** One letter of the creator's name in the chat: pink and blue, as in the tab list. */
+	static int ownerNameColour(int letter) {
+		return colourAt(letter);
+	}
+
 	/** Pink to blue and back, sliding towards the right as time passes. */
 	private static int colourAt(int letter) {
 		return mix(PINK, BLUE, wave(letter));

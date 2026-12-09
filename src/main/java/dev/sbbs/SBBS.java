@@ -3,7 +3,9 @@ package dev.sbbs;
 import dev.sbbs.client.BallDiagnostic;
 import dev.sbbs.client.BazaarPrices;
 import dev.sbbs.client.BeeSpots;
+import dev.sbbs.client.ChatClient;
 import dev.sbbs.client.ChatQueue;
+import dev.sbbs.client.MenuButtons;
 import dev.sbbs.client.SbbsCommand;
 import dev.sbbs.client.ProgressHud;
 import dev.sbbs.client.ArmorCosmetic;
@@ -25,7 +27,10 @@ import dev.sbbs.client.HideonwallSpots;
 import dev.sbbs.client.HotspotWatch;
 import dev.sbbs.client.Keys;
 import dev.sbbs.client.BirdfeederWatch;
+import dev.sbbs.client.ChatPopup;
 import dev.sbbs.client.MissingHud;
+import dev.sbbs.client.PartyBoard;
+import dev.sbbs.client.PartyRoster;
 import dev.sbbs.client.MoundSpotter;
 import dev.sbbs.client.MoundTracker;
 import dev.sbbs.client.PartyFinder;
@@ -99,6 +104,8 @@ public class SBBS implements ClientModInitializer {
 					continue;
 				}
 
+				PartyRoster.onLine(line);
+				PartyBoard.onChatLine(line);
 				SafariLocation.onChatMessage(line);
 				HideyhoSeeker.onChatMessage(line);
 				SessionManager.onChatMessage(line);
@@ -141,6 +148,7 @@ public class SBBS implements ClientModInitializer {
 			ModUsers.tick();
 			UpdateChecker.tick();
 			OnlineCount.tick();
+			ChatClient.tick();
 			ArmorCosmetic.tick();
 			ArmorShare.tick();
 			ChatQueue.tick();
@@ -159,6 +167,7 @@ public class SBBS implements ClientModInitializer {
 			ProfitTracker.stop();
 			Objectives.save();
 			OnlineCount.stop();
+			ChatClient.stop();
 		});
 
 		// Hypixel never says you have left the Safari, but moving island reconnects, so
@@ -208,6 +217,10 @@ public class SBBS implements ClientModInitializer {
 			new ProgressHud());
 		HudElementRegistry.attachElementBefore(
 			VanillaHudElements.CHAT,
+			Identifier.fromNamespaceAndPath(MOD_ID, "chat_popup"),
+			new ChatPopup());
+		HudElementRegistry.attachElementBefore(
+			VanillaHudElements.CHAT,
 			Identifier.fromNamespaceAndPath(MOD_ID, "safari_missing"),
 			new MissingHud());
 		HudElementRegistry.attachElementBefore(
@@ -232,6 +245,7 @@ public class SBBS implements ClientModInitializer {
 			new FullScreenAlert());
 
 		WaypointRenderer.register();
+		MenuButtons.register();
 		Navigator.register();
 		MobTracker.register();
 		Objectives.register();

@@ -48,13 +48,24 @@ public final class PartyFinder {
 	private PartyFinder() {
 	}
 
+	/** Adverts are only of use, and only shown, at the Safari entrance in Torrhus Canyon. */
+	private static boolean atEntrance() {
+		return SafariLocation.where() == SafariLocation.Where.ENTRANCE;
+	}
+
 	public static void onChatMessage(String line) {
-		if (!ConfigManager.get().party.partyFinder || SafariLocation.inside()) return;
+		if (!ConfigManager.get().party.partyFinder || !atEntrance()) return;
 
 		Matcher said = SAID.matcher(line);
 		if (!said.matches()) return;
 		String message = said.group(2);
 		Matcher seats = SEATS.matcher(message);
+
+		Minecraft me = Minecraft.getInstance();
+		if (me.player != null && said.group(1).equalsIgnoreCase(me.player.getScoreboardName())) {
+			listOwn(message);
+			return;
+		}
 		if (!SAFARI.matcher(message).find() || !seats.find()) return;
 
 		String name = said.group(1);
@@ -69,35 +80,121 @@ public final class PartyFinder {
 		if (name.equalsIgnoreCase(self) || said.group(1).equalsIgnoreCase(self)) return;
 
 		int count = Integer.parseInt(seats.group(1));
+		// The others who use the mod are told too: just the name and the number.
+		PartyBoard.report(name, 4 - count, goalOf(message));
+		announce(name, 4 - count);
+	}
+
+	private static final Pattern GOAL_FULL = Pattern.compile("\b(?:fc|full ?clear|full)\b", Pattern.CASE_INSENSITIVE);
+	private static final Pattern GOAL_UNIQUE = Pattern.compile("\b(?:unique|uniq|macaw)\b", Pattern.CASE_INSENSITIVE);
+	private static final Pattern GOAL_LEARN = Pattern.compile("\b(?:learn|learning|new|beginner|newbie)\b", Pattern.CASE_INSENSITIVE);
+	private static long lastOwnListing;
+
+	private static String goalOrNull(String message) {
+		return GOAL_FULL.matcher(message).find() ? "full"
+			: GOAL_UNIQUE.matcher(message).find() ? "macaw"
+			: GOAL_LEARN.matcher(message).find() ? "learn" : null;
+	}
+
+	static String goalOf(String message) {
+		String goal = goalOrNull(message);
+		return goal == null ? "any" : goal;
+	}
+
+	/**
+	 * What this player says in the open chat at the entrance is an advert of their own: if it
+	 * names the Safari, or gives seats and a goal, their party is listed in the party finder,
+	 * with the goal they named and the seats they gave. Nothing is sent but the listing, and
+	 * only once they joined the chat.
+	 */
+	private static void listOwn(String message) {
+		SbbsConfig.PartyConfig options = ConfigManager.get().party;
+		if (!options.autoList || !ChatClient.joined()) return;
+		Matcher seats = SEATS.matcher(message);
+		boolean hasSeats = seats.find();
+		String goal = goalOrNull(message);
+		if (!SAFARI.matcher(message).find() && !(hasSeats && goal != null)) return;
+
+		long now = System.currentTimeMillis();
+		if (now - lastOwnListing < 3000) return;
+		lastOwnListing = now;
+		if (hasSeats) PartyRoster.hint(Integer.parseInt(seats.group(1)));
+		if (goal == null) goal = PartyBoard.listed() ? PartyBoard.goal() : "any";
+		PartyBoard.list(goal, PartyBoard.listed() && PartyBoard.note().length() > 0 ? PartyBoard.note() : "");
+		Chat.say("§7Your party is listed in the party finder (" + PartyBoard.goalLabel(goal) + ", "
+			+ PartyBoard.seats() + " seat" + (PartyBoard.seats() == 1 ? "" : "s") + " left). §f/sbbs pf§7 to change it.");
+	}
+
+	/**
+	 * Shows an advert as three lines, so that it stands out of the lobby's chatter: the
+	 * seats as dots, and a button. {@code free} is how many seats are left.
+	 */
+	static void announce(String name, int free) {
+		if (!atEntrance()) return;
+		Minecraft client = Minecraft.getInstance();
+		if (client.player == null || name.equalsIgnoreCase(client.player.getScoreboardName())) return;
 		long now = System.currentTimeMillis();
 		Seen before = seen.get(name);
-		if (before != null && before.count() == count && now - before.at() < REPEAT_MILLIS) return;
-		seen.put(name, new Seen(count, now));
+		if (before != null && before.count() == free && now - before.at() < REPEAT_MILLIS) return;
+		seen.put(name, new Seen(free, now));
 
-		Mc.chat(Chat.prefix()
-			.append(Component.literal("Party finder: ").withStyle(ChatFormatting.GRAY))
-			.append(Component.literal(name).withStyle(ChatFormatting.AQUA))
-			.append(Component.literal(" " + count + "/4 ").withStyle(ChatFormatting.YELLOW))
-			.append(button("[Click to join]", "/sbbs pf join " + name,
-				"Sends /p " + name)));
+		MutableComponent dots = Component.empty();
+		for (int i = 0; i < 4 - free; i++) dots.append(Component.literal("●").withStyle(ChatFormatting.YELLOW));
+		for (int i = 0; i < free; i++) dots.append(Component.literal("○").withStyle(ChatFormatting.GREEN));
+
+		MutableComponent rule = Component.literal("▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬").withStyle(ChatFormatting.DARK_GRAY);
+		Mc.chat(rule);
+		Mc.chat(Component.literal(" ★ ").withStyle(ChatFormatting.GOLD)
+			.append(Component.literal("SAFARI PARTY  ").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
+			.append(Component.literal(name).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD))
+			.append(Component.literal("  ").withStyle(ChatFormatting.GRAY))
+			.append(dots)
+			.append(Component.literal(" " + (4 - free) + "/4  ").withStyle(ChatFormatting.GRAY))
+			.append(button("[JOIN]", "/sbbs pf join " + name, "Sends /p " + name)));
+		Mc.chat(rule);
+	}
+
+	private static long lastInvite;
+
+	/**
+	 * Invites a player who asked to join a listed party, if the last invitation was long
+	 * enough ago for Hypixel not to drop it. Returns whether it was sent.
+	 */
+	static boolean invite(String name) {
+		Minecraft client = Minecraft.getInstance();
+		if (client.player == null || !name.matches("\\w{3,16}")) return false;
+		long now = System.currentTimeMillis();
+		if (now - lastInvite < 1500) return false;
+		lastInvite = now;
+		client.player.connection.sendCommand("p " + name);
+		return true;
+	}
+
+	/** Accepts the invitation of {@code leader}, whom this player asked to join. */
+	static void accept(String leader) {
+		Minecraft client = Minecraft.getInstance();
+		if (client.player == null || !leader.matches("\\w{3,16}")) return;
+		client.player.connection.sendCommand("p accept " + leader);
 	}
 
 	/** Invites {@code name} so they see you want in. Only ever called from a click or a command. */
-	public static void join(String name) {
+	public static boolean join(String name) {
 		Minecraft client = Minecraft.getInstance();
-		if (client.player == null || !name.matches("\\w{3,16}")) return;
+		if (client.player == null || !name.matches("\\w{3,16}")) return false;
 		long now = System.currentTimeMillis();
 		if (now - lastJoin < CLICK_GAP_MILLIS) {
 			Chat.say("Wait a few seconds before asking again.");
-			return;
+			return false;
 		}
 		lastJoin = now;
 		client.player.connection.sendCommand("p " + name);
+		return true;
 	}
 
 	private static MutableComponent button(String label, String command, String hover) {
 		return Component.literal(label).withStyle(style -> style
 			.withColor(ChatFormatting.GREEN)
+			.withBold(true)
 			.withUnderlined(true)
 			.withClickEvent(new ClickEvent.RunCommand(command))
 			.withHoverEvent(new HoverEvent.ShowText(Component.literal(hover))));

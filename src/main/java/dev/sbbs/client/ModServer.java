@@ -92,6 +92,21 @@ final class ModServer {
 		return answer(path, response);
 	}
 
+	/** The sign-in token, signing in first when there is none or {@code renew} says it was refused. */
+	static String session(Minecraft client, boolean renew) throws Exception {
+		if (token == null || renew) signIn(client);
+		return token;
+	}
+
+	static HttpClient http() {
+		return HTTP;
+	}
+
+	/** Where the chat's connection is made. */
+	static URI chatUri() {
+		return URI.create(URL.replaceFirst("^https", "wss") + "/chat");
+	}
+
 	/** Shows the server, with the player's certificate from Mojang, who this is. */
 	private static void signIn(Minecraft client) throws Exception {
 		token = null;

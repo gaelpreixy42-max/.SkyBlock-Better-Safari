@@ -32,8 +32,14 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 **Party**
 - Encounter stages, milestones, sparkling critters, trades and more can be shared with your group. **Several of these are posted to party chat by default**, prefixed with `[SBBS]`. Each one can be set to Nobody, Party chat or All chat in the options.
 - A **missing players warning**: a full-screen alert, and a line in party chat (`[SBBS] Warning! 1/4 players!`), when you arrive in the Safari with fewer than four players.
-- An optional **party finder** (off by default): shows Safari adverts from your lobby's chat ("saf 2/4") with a button that sends `/p <name>`. Only your own lobby can be heard, and nothing is sent until you click.
+- An optional **party finder** (off by default, `/sbbs pf`): shows Safari adverts from your lobby's chat ("saf 2/4") as a banner with a **[JOIN]** button that sends `/p <name>`, only at the entrance in Torrhus Canyon. If you joined the SBBS chat, adverts seen by other players of the mod are shared too (a name and a number), and you can list your own party and ask to join others: the leader gets an `[Invite]` button, and nobody is invited without a click.
 - Other people running the mod get a small `[SBBS]` after their name, inside and outside the Safari (an option limits it to the Safari). In a party, the mod sends one short line to party chat on arrival in the Safari to say it is running. Can be turned off.
+
+**Chat**
+- A chat for everyone who uses the mod, apart from Hypixel's own. Open it with **Y**, or with the **Chat** button on the run screen, in the options (Chat tab) or on the pause menu, next to a button for the mod's options. The first time, a card says what joining shares; nothing is sent before you join.
+- Lines read `[USER] Name: text`. Tags are given by the server: `USER` for everyone, `OWNER` (animated red and black) for the creator.
+- Commands you type there, such as `/p` or `/msg`, are sent to the game like in its own chat and shown in the mod's chat for you only. They are never sent to the others.
+- `/sbbs chat mute <name>` and `unmute` hide a player for you. The creator can ban a player from the chat.
 
 **Cosmetic**
 - **Show my armor** (off by default): draws the armor you were wearing on your own character inside the Safari, where the server takes it off. It is only a picture: nothing is equipped, nothing goes to Hypixel, and nobody else sees it unless you share it. Dyes, animated dyes, skins, custom helmets and resource packs that retexture armor are supported.
@@ -50,6 +56,7 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 | H | Navigation menu |
 | J | Skip the current spot |
 | N | Show or hide marks |
+| Y | SBBS chat |
 
 `/sbbs help` lists all commands.
 
@@ -71,6 +78,7 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 - The mod requests bazaar prices from Hypixel's public API (`api.hypixel.net`), and checks the latest release on GitHub (`api.github.com`) once per launch. Nothing about you is sent beyond what any request carries. The update check can be turned off in the options.
 - **Online counter:** while on Hypixel, the mod sends its own server (`sbbs-online.gaelpreixy.workers.dev`, source in the `server` folder on GitHub) a random number made once and kept in `config/sbbs-id.txt`, every two minutes and when you open the options screen (and says when you leave), to count the players online, with the mod's version, so the creator can see which versions are in use. No name or account is sent. Turn it off with *Online counter* in the Display tab.
 - **Share armor with party** (only if you turn it on): in the Safari, with a party member who runs the mod, it sends the same server your account identifier (UUID) and what your armor looks like (item type, dye, head skin, trim, glint, SkyBlock item type and skin id; no names, enchantments or identifiers of your pieces). It checks it is really you with the certificate Mojang gives your game for chat signing; the private key and your account token never leave your computer. Armor is forgotten after 15 minutes. Anyone using this option could ask for it by your UUID, though the mod only asks about your party.
+- **SBBS chat** (only if you join it): it sends the same server your account identifier (UUID, proven with the same Mojang certificate), your Minecraft name and the lines you write, which every player in the chat can read. The last 200 lines, for at most 6 hours, are kept so that newcomers can catch up; names seen are kept 30 days so that the creator can give a tag or ban a player. Commands you type there are never sent. Leave from the chat screen or the options.
 - Full details of what is sent, why and for how long: [privacy page](https://github.com/gaelpreixy42-max/.SkyBlock-Better-Safari/blob/main/PRIVACY.md).
 - The creator, GaelPreixy, has a small animated `[SBBS]` badge and coloured name in the tab list, in chat and above their head. Only players with the mod see it.
 

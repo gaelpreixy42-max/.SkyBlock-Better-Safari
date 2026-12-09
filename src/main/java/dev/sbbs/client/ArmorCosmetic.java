@@ -86,10 +86,23 @@ public final class ArmorCosmetic {
 		ItemStack now(long elapsed) {
 			if (frames.size() == 1) return frames.get(0);
 			long length = Math.max(closed ? cycle : offsets.get(offsets.size() - 1) + 50, 1);
-			long at = elapsed % length;
+			long at;
+			if (closed) {
+				at = elapsed % length;
+			} else {
+				// A cycle that was not seen to its end (the player went in before it came round)
+				// is played forwards then backwards: looping it would jump from its last colour
+				// straight back to its first.
+				long span = Math.max(offsets.get(offsets.size() - 1), 1);
+				at = elapsed % (2 * span);
+				if (at > span) at = 2 * span - at;
+				length = span;
+			}
 			int i = frames.size() - 1;
 			while (i > 0 && offsets.get(i) > at) i--;
 
+			boolean wraps = closed;
+			if (!wraps && i + 1 >= frames.size()) return frames.get(i);
 			int next = (i + 1) % frames.size();
 			long from = offsets.get(i);
 			long to = i + 1 < frames.size() ? offsets.get(i + 1) : length;

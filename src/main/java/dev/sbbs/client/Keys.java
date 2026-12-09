@@ -18,6 +18,8 @@ public final class Keys {
 	private static KeyMapping marks;
 	private static KeyMapping navigate;
 	private static KeyMapping skip;
+	private static KeyMapping chat;
+	private static KeyMapping finder;
 
 	private Keys() {
 	}
@@ -33,12 +35,22 @@ public final class Keys {
 			new KeyMapping("key.sbbs.navigate", InputConstants.KEY_H, category));
 		skip = KeyMappingHelper.registerKeyMapping(
 			new KeyMapping("key.sbbs.skip", InputConstants.KEY_J, category));
+		chat = KeyMappingHelper.registerKeyMapping(
+			new KeyMapping("key.sbbs.chat", InputConstants.KEY_Y, category));
+		finder = KeyMappingHelper.registerKeyMapping(
+			new KeyMapping("key.sbbs.finder", InputConstants.UNKNOWN.getValue(), category));
 	}
 
 	public static void tick() {
 		Minecraft client = Minecraft.getInstance();
 		while (open.consumeClick()) {
 			Mc.setScreen(new SafariScreen());
+		}
+		while (chat.consumeClick()) {
+			ChatScreen.open();
+		}
+		while (finder.consumeClick()) {
+			PartyFinderScreen.open();
 		}
 		while (marks.consumeClick()) {
 			toggleMarks();

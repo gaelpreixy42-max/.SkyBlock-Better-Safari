@@ -40,7 +40,7 @@ What the mod sends, and why: [PRIVACY.md](PRIVACY.md). MIT licence (see [LICENSE
 - Five themes, its own options screen, run screen (**K**), log, species totals, bests, CSV
 - Every guide line follows the shortest walking route; tours visit places in a short order
 - **N** shows or hides the marks
-- Party finder (off by default, `/sbbs pf`): Safari adverts from your lobby's chat, with a button to join
+- Party finder (off by default, `/sbbs pf` opens it): Safari adverts at the entrance in Torrhus Canyon, as a banner with a join button. With the chat joined, adverts seen by other players of the mod are shared, and players can list their own party and ask to join others (the leader invites; nothing is automatic)
 - Full-screen warning when you arrive in the Safari with fewer than four players in the tab list
 - Other people running the mod get `[SBBS]` after their name (it says so in party chat on arrival; options "Tag other mod users" and "Tag outside the Safari")
 - Update notice in chat with a download button (option "New version")
@@ -49,6 +49,8 @@ What the mod sends, and why: [PRIVACY.md](PRIVACY.md). MIT licence (see [LICENSE
 - A HUDs tab to choose which panels are shown
 - Online counter in the options screen (sends a random number kept on your computer and the mod version; can be turned off)
 - Optional sharing of your cosmetic armor with party members who run the mod (off by default)
+- **SBBS chat**, a chat for everyone who uses the mod (you join it first; `Y` or the Chat button on the run screen, the options and the pause menu). Lines read `[USER] Name: text`; the creator is `[OWNER]`. Commands typed there (`/p ...`) go to the game as usual and are never sent to the others. `/sbbs chat mute <name>` hides a player. See [PRIVACY.md](PRIVACY.md)
+- **SBBS Options** and **SBBS Chat** buttons on the pause menu
 - Profit is paused on the alpha server
 - Animated red-and-black `[SBBS]` tag for the creator
 - Session profit panel: shards, Safari Essence and Rainbow Feathers at bazaar prices, with coins per

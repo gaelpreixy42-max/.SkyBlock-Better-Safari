@@ -60,6 +60,46 @@ public final class SbbsCommand {
 					Minecraft.getInstance().execute(() -> Mc.setScreen(new AdminScreen()));
 					return 1;
 				}))
+			.then(ClientCommands.literal("chat")
+				.executes(ctx -> {
+					// A tick later, once the chat the command was typed in has closed.
+					Minecraft.getInstance().execute(ChatScreen::open);
+					return 1;
+				})
+				.then(ClientCommands.literal("mute")
+					.then(ClientCommands.argument("name", StringArgumentType.word()).executes(ctx -> {
+						ChatClient.mute(StringArgumentType.getString(ctx, "name"), true);
+						Chat.say("§7Muted " + StringArgumentType.getString(ctx, "name") + " in the SBBS chat.");
+						return 1;
+					})))
+				.then(ClientCommands.literal("unmute")
+					.then(ClientCommands.argument("name", StringArgumentType.word()).executes(ctx -> {
+						ChatClient.mute(StringArgumentType.getString(ctx, "name"), false);
+						Chat.say("§7Unmuted " + StringArgumentType.getString(ctx, "name") + ".");
+						return 1;
+					})))
+				// The next three are the creator's. The server decides who may, so these only
+				// keep them out of sight of everyone else.
+				.then(ClientCommands.literal("tag")
+					.requires(source -> AdminScreen.isCreator())
+					.then(ClientCommands.argument("name", StringArgumentType.word())
+						.then(ClientCommands.argument("tag", StringArgumentType.word()).executes(ctx -> {
+							ChatClient.rule("tag", StringArgumentType.getString(ctx, "name"),
+								StringArgumentType.getString(ctx, "tag").toUpperCase(java.util.Locale.ROOT));
+							return 1;
+						}))))
+				.then(ClientCommands.literal("ban")
+					.requires(source -> AdminScreen.isCreator())
+					.then(ClientCommands.argument("name", StringArgumentType.word()).executes(ctx -> {
+						ChatClient.rule("ban", StringArgumentType.getString(ctx, "name"), null);
+						return 1;
+					})))
+				.then(ClientCommands.literal("unban")
+					.requires(source -> AdminScreen.isCreator())
+					.then(ClientCommands.argument("name", StringArgumentType.word()).executes(ctx -> {
+						ChatClient.rule("unban", StringArgumentType.getString(ctx, "name"), null);
+						return 1;
+					}))))
 			.then(ClientCommands.literal("text").executes(ctx -> {
 				summary(ctx.getSource());
 				return 1;
@@ -184,15 +224,19 @@ public final class SbbsCommand {
 					return 1;
 				}))))
 			.then(ClientCommands.literal("pf").executes(ctx -> {
+				PartyFinderScreen.open();
+				return 1;
+			}).then(ClientCommands.literal("toggle").executes(ctx -> {
 				SbbsConfig config = ConfigManager.get();
 				config.party.partyFinder = !config.party.partyFinder;
 				ConfigManager.save();
 				ctx.getSource().sendFeedback(prefixed("Party finder "
 					+ (config.party.partyFinder ? "enabled" : "disabled") + ".", ChatFormatting.YELLOW));
 				return 1;
-			}).then(ClientCommands.literal("join")
+			})).then(ClientCommands.literal("join")
 				.then(ClientCommands.argument("name", StringArgumentType.word()).executes(ctx -> {
-					PartyFinder.join(StringArgumentType.getString(ctx, "name"));
+					String who = StringArgumentType.getString(ctx, "name");
+					if (PartyFinder.join(who)) PartyBoard.claim(who);
 					return 1;
 				}))))
 			.then(ClientCommands.literal("history").executes(ctx -> {
@@ -271,7 +315,7 @@ public final class SbbsCommand {
 			"/sbbs §7run screen (key K)", "/sbbs nav §7where to go (key H)",
 			"/sbbs hideyho | skip | stop §7routes (skip: key J)", "/sbbs settings §7options", "/sbbs gui §7move the panels",
 			"/sbbs marks §7show or hide marks (key N)", "/sbbs missing | copy | share §7what is left",
-			"/sbbs prices | players | text §7this run", "/sbbs profit [reset [all]] §7session and total earnings", "/sbbs pf §7party finder on or off", "/sbbs import §7read past runs from your logs"}) {
+			"/sbbs prices | players | text §7this run", "/sbbs profit [reset [all]] §7session and total earnings", "/sbbs pf §7party finder; §f/sbbs pf toggle §7turns it on or off", "/sbbs import §7read past runs from your logs"}) {
 			source.sendFeedback(Component.literal("  " + line));
 		}
 	}

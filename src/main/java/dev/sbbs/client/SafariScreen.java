@@ -187,13 +187,17 @@ public final class SafariScreen extends Screen {
 			x += tabWidth + 2;
 		}
 
-		String[] labels = {"Navigate", "Copy needs", "Share", "CSV", "Move HUD", "Options", "Close"};
+		int unread = ChatClient.unread();
+		String[] labels = {"Navigate", "Copy needs", "Share", "CSV", "Move HUD", unread > 0 ? "Chat (" + unread + ")" : "Chat",
+			"Party", "Options", "Close"};
 		Runnable[] actions = {
 			() -> Mc.setScreen(new NavScreen()),
 			this::copyMissing,
 			this::shareMissing,
 			this::exportCsv,
 			() -> Mc.setScreen(new HudEditorScreen()),
+			() -> Mc.setScreen(new ChatScreen(this)),
+			() -> Mc.setScreen(new PartyFinderScreen(this)),
 			() -> Mc.setScreen(ConfigManager.createScreen(this)),
 			this::onClose
 		};
