@@ -68,7 +68,6 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 
 | Minecraft | Fabric Loader |
 | --- | --- |
-| 26.1.2 | 0.19.5 or newer |
 | 26.2 | 0.20.0 or newer |
 | 26.3 | 0.20.0 or newer |
 

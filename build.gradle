@@ -20,8 +20,30 @@ base {
 
 
 // The handful of calls that differ between game versions live in src/compat.
-sourceSets.main.java.srcDir(prop('minecraft_version').startsWith('26.1')
-	? 'src/compat/26.1/java' : 'src/compat/26.2/java')
+def compat = 'src/compat/26.2/java'
+sourceSets.main.java.srcDir(compat)
+
+// Minecraft 26.4 reshaped the screen and HUD drawing calls (the mouse and the frame time
+// come from the GuiGraphicsExtractor, not from parameters) and renamed the world render
+// context. The sources are written for 26.2 and 26.3; for 26.4 a rewritten copy is built.
+if (prop('minecraft_version').startsWith('26.4')) {
+	def ported = layout.buildDirectory.dir('generated/port/java')
+	def port = tasks.register('portSources', Sync) {
+		from('src/main/java')
+		into(ported)
+		filter { String line ->
+			line
+				.replaceAll(/extractRenderState\(GuiGraphicsExtractor (\w+), int (\w+), int (\w+), float (\w+)\) \{/,
+					'extractRenderState(GuiGraphicsExtractor $1) { int $2 = $1.mouseX(); int $3 = $1.mouseY(); float $4 = $1.partialTicks();')
+				.replaceAll(/extractRenderState\(GuiGraphicsExtractor (\w+), DeltaTracker (\w+)\) \{/,
+					'extractRenderState(GuiGraphicsExtractor $1) { DeltaTracker $2 = $1.deltaTracker();')
+				.replaceAll(/super\.extractRenderState\((\w+),[^;]*\);/, 'super.extractRenderState($1);')
+				.replace('LevelRenderContext', 'LevelSubmitContext')
+		}
+	}
+	sourceSets.main.java.setSrcDirs([ported, compat])
+	tasks.named('compileJava') { dependsOn port }
+}
 
 repositories {
 	maven { name = 'NotEnoughUpdates'; url = 'https://maven.notenoughupdates.org/releases' }

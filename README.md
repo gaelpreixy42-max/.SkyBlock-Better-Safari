@@ -1,7 +1,7 @@
 # SkyBlock Better Safari (SBBS)
 
-A client-side Fabric mod for Hypixel SkyBlock's **Critter Safari**, for Minecraft **26.3**,
-**26.2** and **26.1.2**.
+A client-side Fabric mod for Hypixel SkyBlock's **Critter Safari**, for Minecraft **26.3**
+and **26.2**.
 
 Built on [Critter Mod](https://github.com/MrCloudy2/critterMod): it includes that mod's features, reworked and
 improved, and adds many of its own.
@@ -86,5 +86,4 @@ JDK 25. Set `org.gradle.java.home` in `gradle.properties` to yours.
 ```
 ./gradlew build             # 26.3, jar in build/libs
 ./gradlew build -Pmc=26.2   # 26.2, jar in build/26.2/libs
-./gradlew build -Pmc=26.1.2 # 26.1.2, jar in build/26.1.2/libs
 ```
