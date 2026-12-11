@@ -47,7 +47,7 @@ Expired entries are erased the next time the server receives a request.
 ## SBBS chat (off until you join)
 
 A chat for the players who use the mod, apart from Hypixel's. Nothing here happens unless
-you join it, from the card shown the first time you open the chat, or with **Join the chat**
+you join it: with the [Join the chat] link of the message shown once on Hypixel, from the card shown when you open the chat, or with **Join the chat**
 in the Chat tab of the options. **Leave** there, or turning the option off, stops it.
 
 | | |

@@ -66,6 +66,11 @@ public final class SbbsCommand {
 					Minecraft.getInstance().execute(ChatScreen::open);
 					return 1;
 				})
+				.then(ClientCommands.literal("join").executes(ctx -> {
+					ChatClient.join();
+					Chat.say("§aJoined the SBBS chat. Press Y to open it.");
+					return 1;
+				}))
 				.then(ClientCommands.literal("mute")
 					.then(ClientCommands.argument("name", StringArgumentType.word()).executes(ctx -> {
 						ChatClient.mute(StringArgumentType.getString(ctx, "name"), true);

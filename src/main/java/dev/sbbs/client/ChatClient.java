@@ -5,7 +5,13 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.sbbs.SBBS;
+import dev.sbbs.compat.Mc;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.HoverEvent;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundEvents;
 
 import java.net.http.WebSocket;
@@ -144,7 +150,28 @@ public final class ChatClient {
 		ConfigManager.save();
 	}
 
+	/**
+	 * Once, on Hypixel, asks whether to join. Joining sends the player's name and identifier,
+	 * so it is only ever done by clicking, never by default: the chat then stays joined.
+	 */
+	private static void inviteOnce() {
+		SbbsConfig.ChatConfig chat = ConfigManager.get().chat;
+		Minecraft client = Minecraft.getInstance();
+		if (chat.asked || chat.enabled || client.player == null || client.gui == null) return;
+		if (!OnlineCount.onHypixel()) return;
+		chat.asked = true;
+		ConfigManager.save();
+		Chat.say("§eThe SBBS chat: talk with the other players who use this mod, and see the party finder's shared lists.");
+		Chat.say("§7Joining sends the mod's server your Minecraft name, your account identifier and what you write. Nothing is sent unless you join.");
+		MutableComponent join = Component.literal("[Join the chat]").withStyle(style -> style
+			.withColor(ChatFormatting.GREEN).withBold(true).withUnderlined(true)
+			.withClickEvent(new ClickEvent.RunCommand("/sbbs chat join"))
+			.withHoverEvent(new HoverEvent.ShowText(Component.literal("Join now. You can leave in the options."))));
+		Mc.chat(Chat.prefix().append(join).append(Component.literal("  §7or ignore this: press Y later.")));
+	}
+
 	public static void tick() {
+		inviteOnce();
 		long now = System.currentTimeMillis();
 		boolean wanted = joined() && (OnlineCount.onHypixel() || screenOpen);
 		if (!wanted) {

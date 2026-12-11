@@ -931,6 +931,10 @@ public class SbbsConfig extends Config {
 		@Expose
 		public boolean sound = true;
 
+		/** The one-time invitation to join has been shown. */
+		@Expose
+		public boolean asked = false;
+
 		/** Names, in lower case, whose lines are not shown. Edited with /sbbs chat mute. */
 		@Expose
 		public java.util.List<String> muted = new java.util.ArrayList<>();

@@ -41,7 +41,7 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 - Other people running the mod get a small `[SBBS]` after their name, inside and outside the Safari (an option limits it to the Safari). In a party, the mod sends one short line to party chat on arrival in the Safari to say it is running. Can be turned off.
 
 **Chat**
-- A chat for everyone who uses the mod, apart from Hypixel's own. Open it with **Y**, or with the **Chat** button on the run screen, in the options (Chat tab) or on the pause menu, next to a button for the mod's options. The first time, a card says what joining shares; nothing is sent before you join.
+- A chat for everyone who uses the mod, apart from Hypixel's own. Open it with **Y**, or with the **Chat** button on the run screen, in the options (Chat tab) or on the pause menu, next to a button for the mod's options. The first time you are on Hypixel, a message asks once whether to join (a click on **[Join the chat]**); the chat card says what joining shares. Nothing is sent before you join.
 - Lines read `[USER] Name: text`, with the name in the tag's colour. Tags are given by the server: `USER` for everyone, `OWNER` (animated red and black, with an animated pink and blue name) for the creator. A pop-up and a short beep tell you about new messages while the chat is closed (both can be turned off).
 - Commands you type there, such as `/p` or `/msg`, are sent to the game like in its own chat and shown in the mod's chat for you only. They are never sent to the others.
 - `/sbbs chat mute <name>` and `unmute` hide a player for you. The creator reads the chat to moderate it, and can delete lines and ban players.
