@@ -992,7 +992,7 @@ public class SbbsConfig extends Config {
 				"shown too, and yours are shared (a name and a number). Nothing invites anyone until you click.")
 		@ConfigEditorBoolean
 		@Expose
-		public boolean partyFinder = false;
+		public boolean partyFinder = true;
 
 		@ConfigOption(
 			name = "List my party when I advertise",

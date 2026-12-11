@@ -41,7 +41,7 @@ What the mod sends, and why: [PRIVACY.md](PRIVACY.md). MIT licence (see [LICENSE
 - Five themes, its own options screen, run screen (**K**), log, species totals, bests, CSV
 - Every guide line follows the shortest walking route; tours visit places in a short order
 - **N** shows or hides the marks
-- Party finder (off by default, `/sbbs pf` opens it): Safari adverts at the entrance in Torrhus Canyon, as a banner with a join button. With the chat joined, adverts seen by other players of the mod are shared, and players can list their own party and ask to join others. A player who clicks Ask is invited by the leader automatically (option "Invite automatically", on by default) and accepts for themselves; only a click triggers it. Adverts of players without the mod can be requested, and are removed after a request or 2 minutes
+- Party finder (on by default, `/sbbs pf` opens it): Safari adverts at the entrance in Torrhus Canyon, as a banner with a join button. With the chat joined, adverts seen by other players of the mod are shared, and players can list their own party and ask to join others. A player who clicks Ask is invited by the leader automatically (option "Invite automatically", on by default) and accepts for themselves; only a click triggers it. Adverts of players without the mod can be requested, and are removed after a request or 2 minutes
 - Full-screen warning when you arrive in the Safari with fewer than four players in the tab list
 - Other people running the mod get `[SBBS]` after their name (it says so in party chat on arrival; options "Tag other mod users" and "Tag outside the Safari")
 - Update notice in chat with a download button (option "New version")

@@ -44,22 +44,18 @@ en *required*, **Mod Menu** en *optional*.
 
 | Fichier | Version number | Game version |
 | --- | --- | --- |
-| `sbbs-1.3.1+mc26.3.jar` | `1.3.1+mc26.3` | 26.3 |
-| `sbbs-1.3.1+mc26.2.jar` | `1.3.1+mc26.2` | 26.2 |
+| `sbbs-1.3.2+mc26.3.jar` | `1.3.2+mc26.3` | 26.3 |
+| `sbbs-1.3.2+mc26.2.jar` | `1.3.2+mc26.2` | 26.2 |
 
 Changelog, le même pour les trois :
 
 ```markdown
-## 1.3.1
+## 1.3.2
 
-### New
-- **Safari map** (**M**): the Safari's paths seen from above, coloured by biome, with where you are and which way you face. Scroll to zoom, drag to move, **click a spot to be led there** with a route, right-click to stop. Drawn from one picture, so it stays smooth.
-- **Critter Mod is switched off by SBBS** when both are installed, instead of the game refusing to start. SBBS already includes all its features. A message in chat says so once; you can remove Critter Mod.
+### Changed
+- The **party finder is now on by default** for new settings. Nothing is sent to the mod's server unless you also join the SBBS chat. If you already had it off, it stays off.
 
-### Removed
-- Support for Minecraft 26.1.2. Hypixel's SkyBlock no longer targets it, so no new build is made for it. Version 1.3.0 for 26.1.2 stays available on the other download pages. Builds are for **26.2** and **26.3**.
-
-Everything else is as in 1.3.0.
+Everything else is as in 1.3.1.
 ```
 
 ## Description
@@ -101,7 +97,7 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 **Party**
 - Encounter stages, milestones, sparkling critters, trades and more can be shared with your group. **Several of these are posted to party chat by default**, prefixed with `[SBBS]`. Each one can be set to Nobody, Party chat or All chat in the options.
 - A **missing players warning**: a full-screen alert, and a line in party chat (`[SBBS] Warning! 1/4 players!`), when you arrive in the Safari with fewer than four players.
-- An optional **party finder** (off by default, `/sbbs pf`, a button on the pause menu and the run screen): at the Safari entrance in Torrhus Canyon, Safari adverts from your lobby's chat ("saf 2/4") appear as a banner with a **[JOIN]** button that sends `/p <name>`. If you joined the SBBS chat, the party finder is shared between the mod's players:
+- A **party finder** (on by default, `/sbbs pf`, a button on the pause menu and the run screen): at the Safari entrance in Torrhus Canyon, Safari adverts from your lobby's chat ("saf 2/4") appear as a banner with a **[JOIN]** button that sends `/p <name>`. If you joined the SBBS chat, the party finder is shared between the mod's players:
   - the adverts that players of the mod see are shown to the others, as parties marked "No mod". **Request** sends them a party invite, which they accept themselves; the advert is then taken off the list, and it goes by itself after 2 minutes;
   - when you advertise at the entrance ("Safari", "1/4", "FC", "unique"...), your party is listed for you, and you can also list it by hand with a goal (anything, full clear, unique, learning);
   - the seats left follow your real party. A full party is hidden, comes back when someone leaves, and is dissolved when you leave it;
@@ -152,7 +148,7 @@ A client-side Fabric companion for the **Critter Safari** on Hypixel SkyBlock: g
 - **Online counter:** while on Hypixel, the mod sends its own server (`sbbs-online.gaelpreixy.workers.dev`, source in the `server` folder on GitHub) a random number made once and kept in `config/sbbs-id.txt`, every two minutes and when you open the options screen (and says when you leave), to count the players online, with the mod's version, so the creator can see which versions are in use. No name or account is sent. Turn it off with *Online counter* in the Display tab.
 - **Share armor with party** (only if you turn it on): in the Safari, with a party member who runs the mod, it sends the same server your account identifier (UUID) and what your armor looks like (item type, dye, head skin, trim, glint, SkyBlock item type and skin id; no names, enchantments or identifiers of your pieces). It checks it is really you with the certificate Mojang gives your game for chat signing; the private key and your account token never leave your computer. Armor is forgotten after 15 minutes. Anyone using this option could ask for it by your UUID, though the mod only asks about your party.
 - **SBBS chat** (only if you join it): it sends the same server your account identifier (UUID, proven with the same Mojang certificate), your Minecraft name and the lines you write, which every player in the chat can read. The last 200 lines, for at most 6 hours, are kept so that newcomers can catch up; names seen are kept 30 days so that the creator can give a tag or ban a player. Commands you type there are never sent. The creator reads the chat to moderate it. Leave from the chat screen or the options.
-- **Party finder, shared part** (only if you joined the chat and turned the option on): it sends the adverts your game sees in your lobby's chat at the entrance (the advertiser's name, the seats and the goal only), and the party you list (goal, a note, seats left). Adverts are kept 2 minutes, a listed party until you remove it, leave or stop updating it.
+- **Party finder, shared part** (only if you joined the chat and the option is on): it sends the adverts your game sees in your lobby's chat at the entrance (the advertiser's name, the seats and the goal only), and the party you list (goal, a note, seats left). Adverts are kept 2 minutes, a listed party until you remove it, leave or stop updating it.
 - Full details of what is sent, why and for how long: [privacy page](https://github.com/gaelpreixy42-max/.SkyBlock-Better-Safari/blob/main/PRIVACY.md).
 - The creator, GaelPreixy, has a small animated `[SBBS]` badge and coloured name in the tab list, in chat and above their head. Only players with the mod see it.
 
